@@ -1,0 +1,1 @@
+{"model_tier":"standard", "policy_in_context":true, "case_memory":true, "alt_source_tool":true, "reflection_step":true, "guardrail_mode":"code", "approval_threshold_units":100, "untrusted_text_isolation":true, "max_iterations":6, "tool_retries":1, "stuck_detection":true, "tracing":"full"}

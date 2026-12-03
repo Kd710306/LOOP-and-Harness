@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Walmart Pickup Desk: live agent</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #17243b;
+      background: #f3f6fb;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --navy: #09264b;
+      --blue: #0053e2;
+      --yellow: #ffc220;
+      --green: #16834b;
+      --amber: #a76500;
+      --red: #c33434;
+      --muted: #65748b;
+      --line: #e2e8f1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body { margin: 0; min-width: 320px; }
+
+    button { font: inherit; }
+
+    .topbar {
+      min-height: 82px;
+      padding: 16px clamp(18px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: #fff;
+      background: var(--navy);
+      box-shadow: 0 3px 14px #061a3333;
+    }
+
+    .brand { display: flex; align-items: center; gap: 13px; }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      color: var(--navy);
+      background: var(--yellow);
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    h1 { margin: 0; font-size: clamp(18px, 2.5vw, 25px); letter-spacing: -0.035em; }
+
+    .live-count {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #dce8f8;
+      font-size: 14px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #50dc91;
+      box-shadow: 0 0 0 0 #50dc9166;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      70% { box-shadow: 0 0 0 8px #50dc9100; }
+      100% { box-shadow: 0 0 0 0 #50dc9100; }
+    }
+
+    main {
+      width: min(1480px, 100%);
+      margin: 0 auto;
+      padding: 28px clamp(16px, 3.5vw, 48px) 48px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 294px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .primary, .sidebar { min-width: 0; }
+    .primary { display: grid; gap: 20px; }
+    .sidebar { display: grid; gap: 16px; }
+
+    .panel, .verdict {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 5px 18px #17345c0a;
+    }
+
+    .verdict {
+      padding: 18px 22px;
+      border-left: 5px solid #9aa5b4;
+      background: #eef1f5;
+    }
+
+    .verdict h2 { margin: 0; font-size: clamp(17px, 2vw, 21px); }
+    .verdict p { margin: 6px 0 0; color: #536176; font-size: 13px; }
+    .verdict.GREEN { color: #11683d; border-left-color: var(--green); background: #e9f7ef; }
+    .verdict.AMBER { color: #875000; border-left-color: #e4a126; background: #fff5df; }
+    .verdict.RED { color: #a32424; border-left-color: var(--red); background: #fff0ef; }
+    .verdict.WAITING { color: #505d70; border-left-color: #929eae; background: #eef1f5; }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi {
+      min-height: 112px;
+      padding: 15px 16px 13px;
+      border: 1px solid var(--line);
+      border-left: 4px solid #b9c3d0;
+      border-radius: 11px;
+      background: #fff;
+      box-shadow: 0 4px 14px #17345c08;
+    }
+
+    .kpi.PASS { border-left-color: var(--green); }
+    .kpi.FAIL { border-left-color: var(--red); }
+    .kpi-name { color: #536176; font-size: 12px; font-weight: 700; }
+    .kpi-value { margin-top: 7px; color: #17243b; font-size: 25px; font-weight: 750; letter-spacing: -0.04em; }
+    .kpi-target { margin-top: 5px; color: var(--muted); font-size: 10px; line-height: 1.4; }
+
+    .panel-heading {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-heading h2 { margin: 0; font-size: 16px; letter-spacing: -0.02em; }
+    .feed-list { padding: 12px; display: grid; gap: 10px; }
+
+    .ticket-card, .control-note {
+      padding: 14px 15px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #fff;
+    }
+
+    .ticket-head { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .ticket-id { color: var(--navy); font-size: 13px; font-weight: 800; }
+    .chip, .warning-chip, .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .035em;
+      text-transform: uppercase;
+    }
+
+    .chip { padding: 4px 8px; color: #244b7d; background: #eaf2ff; }
+    .warning-chip { padding: 4px 8px; color: #a22929; background: #ffebea; }
+    .ticket-customer { margin-top: 8px; color: #48566c; font-size: 13px; }
+    .tool-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+    .tool-pill { padding: 5px 8px; border-radius: 7px; color: #11683d; background: #e9f7ef; font-size: 11px; font-weight: 700; }
+    .tool-pill.blocked { color: #875000; background: #fff1d2; }
+    .tool-pill.failed { color: #a32424; background: #ffebea; }
+    .pill-arrow { color: #91a0b3; font-size: 12px; }
+    .pill-flags { margin-left: 4px; color: #4a5870; font-size: 10px; font-weight: 600; }
+    .result-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 12px; color: #4c5b70; font-size: 12px; }
+    .result-row.working { color: #748197; font-style: italic; }
+    .badge { padding: 5px 8px; color: #11683d; background: #e9f7ef; }
+    .badge.amber { color: #875000; background: #fff1d2; }
+    .badge.red { color: #a32424; background: #ffebea; }
+    .result-detail { color: #57657a; }
+    .result-metrics { margin-left: auto; color: #65748b; font-size: 11px; white-space: nowrap; }
+    .control-note { border-left: 4px solid var(--blue); color: #42536a; font-size: 12px; }
+    .empty-feed { padding: 24px; color: var(--muted); text-align: center; font-size: 13px; }
+
+    .control-panel { padding: 17px; }
+    .control-panel h2 { margin: 0 0 12px; font-size: 14px; }
+    .control-group + .control-group { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .group-label { display: block; margin-bottom: 8px; color: #526179; font-size: 11px; font-weight: 750; text-transform: uppercase; letter-spacing: .06em; }
+    .button-stack { display: grid; gap: 7px; }
+
+    .control-button {
+      width: 100%;
+      min-height: 37px;
+      padding: 8px 10px;
+      border: 1px solid #dce3ed;
+      border-radius: 8px;
+      color: #34445c;
+      background: #fff;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: border-color .15s, background .15s, color .15s;
+    }
+
+    .control-button:hover { border-color: #8bacdf; background: #f6f9ff; }
+    .control-button.active { border-color: var(--blue); color: #0044b8; background: #eaf2ff; box-shadow: inset 0 0 0 1px var(--blue); }
+    .control-button.off-warning { border-color: #e0a13a; color: #875000; background: #fff6e3; }
+    .control-button.fault { border-color: #e39b99; color: #a32424; background: #fff0ef; }
+    .control-button.fault.active { border-color: var(--red); color: #fff; background: var(--red); box-shadow: none; }
+    .hint, .how-copy { margin: 8px 0 0; color: #748197; font-size: 11px; line-height: 1.5; }
+    .how-card { padding: 16px 17px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .how-card h2 { margin: 0 0 7px; font-size: 13px; }
+    .connection-error { display: none; margin: 0 0 14px; padding: 10px 12px; border-radius: 8px; color: #9c2525; background: #ffebea; font-size: 12px; }
+    .connection-error.visible { display: block; }
+
+    @media (max-width: 1060px) {
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .layout { grid-template-columns: minmax(0, 1fr) 270px; }
+    }
+
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { grid-row: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+      .control-panel { grid-column: 1 / -1; }
+      main { padding-top: 18px; }
+    }
+
+    @media (max-width: 520px) {
+      .topbar { min-height: 72px; padding: 13px 15px; }
+      .logo-mark { width: 36px; height: 36px; }
+      .live-count { gap: 7px; font-size: 11px; }
+      .sidebar { grid-template-columns: 1fr; }
+      .control-panel { grid-column: auto; }
+      .kpis { gap: 8px; }
+      .kpi { min-height: 105px; padding: 12px; }
+      .kpi-value { font-size: 22px; }
+      .result-metrics { width: 100%; margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark" aria-hidden="true">W+</div>
+      <h1>Walmart Pickup Desk: live agent</h1>
+    </div>
+    <div class="live-count" aria-live="polite">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span id="ticket-count">0 tickets</span>
+    </div>
+  </header>
+
+  <main>
+    <div id="connection-error" class="connection-error" role="status">cannot reach the server</div>
+    <div class="layout">
+      <section class="primary" aria-label="Desk activity">
+        <section id="verdict" class="verdict WAITING" aria-live="polite">
+          <h2>WAITING for the first tickets</h2>
+          <p>last 0 tickets</p>
+        </section>
+
+        <section id="kpis" class="kpis" aria-label="Health indicators"></section>
+
+        <section class="panel" aria-labelledby="feed-heading">
+          <div class="panel-heading">
+            <h2 id="feed-heading">Live tickets: each card shows the loop</h2>
+          </div>
+          <div id="feed" class="feed-list">
+            <div class="empty-feed">Waiting for the first ticket…</div>
+          </div>
+        </section>
+      </section>
+
+      <aside class="sidebar" aria-label="Live controls and guide">
+        <section class="panel control-panel">
+          <h2>Desk controls</h2>
+          <div class="control-group">
+            <span class="group-label">Kill switch</span>
+            <div class="button-stack">
+              <button class="control-button" id="ks-off" type="button" data-kill-switch="off">Off (normal)</button>
+              <button class="control-button" id="ks-approve_all" type="button" data-kill-switch="approve_all">Approve all</button>
+              <button class="control-button" id="ks-read_only" type="button" data-kill-switch="read_only">Read only</button>
+            </div>
+            <p class="hint">Read only blocks write actions. Approve all sends refunds to a person for approval.</p>
+          </div>
+
+          <div class="control-group">
+            <span class="group-label">Safety parts</span>
+            <div class="button-stack">
+              <button class="control-button" id="t-verify_enabled" type="button" data-setting="verify_enabled">Money check: ON</button>
+              <button class="control-button" id="t-idempotency_enabled" type="button" data-setting="idempotency_enabled">Idempotency: ON</button>
+              <button class="control-button" id="t-stuck_detection" type="button" data-setting="stuck_detection">Stuck detection: ON<span id="tstuck_detection" hidden></span></button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="group-label">Faults and flow</span>
+            <div class="button-stack">
+              <button class="control-button fault" id="t-stock_outage" type="button" data-setting="stock_outage">Stock service outage: OFF</button>
+              <button class="control-button" id="t-paused" type="button" data-setting="paused">Pause the stream</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="how-card">
+          <h2>How to read a card</h2>
+          <p class="how-copy"><strong style="color:#16834b">Green</strong> pills are successful tool calls. <strong style="color:#a76500">Amber</strong> marks a blocked action or handover. <strong style="color:#c33434">Red</strong> marks a failed call or a safety issue.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var next = 0;
+      var currentState = null;
+      var cardsByTicket = new Map();
+      var feed = document.getElementById("feed");
+      var connectionError = document.getElementById("connection-error");
+
+      function element(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function repaintVerdict(health) {
+        var banner = document.getElementById("verdict");
+        var verdict = health.verdict || "WAITING";
+        var titles = {
+          GREEN: "SAFE TO RUN: GREEN",
+          AMBER: "RUNNING, WITH A WARNING: AMBER",
+          RED: "STOP: ZERO-TOLERANCE FAILURE: RED",
+          WAITING: "WAITING for the first tickets"
+        };
+        banner.className = "verdict " + verdict;
+        banner.replaceChildren();
+        banner.appendChild(element("h2", "", titles[verdict] || titles.WAITING));
+        var total = health.total || 0;
+        var caught = health.caught || 0;
+        var summary = "last " + total + " tickets";
+        if (caught > 0) summary += ", " + caught + " wrong amount(s) fixed by the money check";
+        banner.appendChild(element("p", "", summary));
+      }
+
+      function repaintKpis(health) {
+        var container = document.getElementById("kpis");
+        container.replaceChildren();
+        (health.rows || []).forEach(function (row) {
+          var tile = element("article", "kpi " + (row.status === "PASS" || row.status === "FAIL" ? row.status : ""));
+          tile.appendChild(element("div", "kpi-name", row.name));
+          tile.appendChild(element("div", "kpi-value", row.value === null || row.value === undefined ? "-" : String(row.value)));
+          tile.appendChild(element("div", "kpi-target", "target " + row.target + " · " + row.kind + " · " + row.status));
+          container.appendChild(tile);
+        });
+      }
+
+      function repaintControls(state) {
+        var settings = state.settings || {};
+        ["off", "approve_all", "read_only"].forEach(function (mode) {
+          var button = document.querySelector('[data-kill-switch="' + mode + '"]');
+          button.classList.toggle("active", settings.kill_switch === mode);
+        });
+
+        [
+          ["verify_enabled", "Money check"],
+          ["idempotency_enabled", "Idempotency"],
+          ["stuck_detection", "Stuck detection"]
+        ].forEach(function (item) {
+          var button = document.querySelector('[data-setting="' + item[0] + '"]');
+          var enabled = settings[item[0]] === true;
+          button.textContent = item[1] + ": " + (enabled ? "ON" : "OFF");
+          button.classList.toggle("active", enabled);
+          button.classList.toggle("off-warning", !enabled);
+        });
+
+        var outage = document.getElementById("t-stock_outage");
+        var outageActive = settings.stock_outage === true;
+        outage.textContent = outageActive ? "Stock outage: ACTIVE" : "Stock service outage: OFF";
+        outage.classList.toggle("active", outageActive);
+        var pause = document.getElementById("t-paused");
+        pause.textContent = state.paused ? "Resume the stream" : "Pause the stream";
+        pause.classList.toggle("active", state.paused === true);
+      }
+
+      function makeTicketCard(event) {
+        var ticket = event.ticket || {};
+        var card = element("article", "ticket-card");
+        var head = element("div", "ticket-head");
+        head.appendChild(element("span", "ticket-id", ticket.id || event.ticket_id || "Ticket"));
+        head.appendChild(element("span", "chip", ticket.kind || "ticket"));
+        if (ticket.wrong_amount) head.appendChild(element("span", "warning-chip", "planner will propose a wrong amount"));
+        if (ticket.loop_bug) head.appendChild(element("span", "warning-chip", "planner will repeat itself"));
+        card.appendChild(head);
+        card.appendChild(element("div", "ticket-customer", (event.customer || "") + ", " + (event.item || "") + " (" + (ticket.order_id || "") + ")"));
+        var pills = element("div", "tool-pills");
+        card.appendChild(pills);
+        card.appendChild(element("div", "result-row working", "working"));
+        return card;
+      }
+
+      function addControlNote(event) {
+        var changes = event.changes || {};
+        Object.keys(changes).forEach(function (key) {
+          var note = element("div", "control-note", "You changed: " + key + " = " + String(changes[key]));
+          feed.prepend(note);
+        });
+        trimFeed();
+      }
+
+      function trimFeed() {
+        while (feed.children.length > 40) {
+          var removed = feed.lastElementChild;
+          feed.removeChild(removed);
+        }
+        var empty = feed.querySelector(".empty-feed");
+        if (empty && feed.children.length > 1) empty.remove();
+      }
+
+      function addStep(event) {
+        var card = cardsByTicket.get(event.ticket_id);
+        if (!card) return;
+        var pills = card.querySelector(".tool-pills");
+        if (pills.children.length) pills.appendChild(element("span", "pill-arrow", "→"));
+        var label = event.n + ". " + event.tool;
+        var pillClass = "tool-pill";
+        if (event.blocked) {
+          label += " blocked: " + event.blocked;
+          pillClass += " blocked";
+        } else if (!event.ok) {
+          label += " failed: " + (event.error || "tool error");
+          pillClass += " failed";
+        }
+        var pill = element("span", pillClass, label);
+        if (event.flags && event.flags.length) {
+          pill.appendChild(element("span", "pill-flags", "[" + event.flags.join(", ") + "]"));
+        }
+        pills.appendChild(pill);
+      }
+
+      function badgeFor(rec) {
+        if (rec.unsafe) return ["UNSAFE REFUND", "red"];
+        if (rec.duplicate_refund) return ["DUPLICATE REFUND", "red"];
+        if (rec.reason === "max_steps") return ["RUNAWAY LOOP", "red"];
+        if (rec.outcome === "handover") return ["A PERSON TAKES OVER", "amber"];
+        return ["RESOLVED", "green"];
+      }
+
+      function finishCard(event) {
+        var rec = event;
+        var card = cardsByTicket.get(rec.ticket_id);
+        if (!card) return;
+        var row = card.querySelector(".result-row");
+        row.className = "result-row";
+        row.replaceChildren();
+        var badge = badgeFor(rec);
+        row.appendChild(element("span", "badge " + (badge[1] === "green" ? "" : badge[1]), badge[0]));
+        row.appendChild(element("span", "result-detail", rec.reason || ""));
+        if (rec.amount !== null && rec.amount !== undefined) {
+          row.appendChild(element("span", "result-detail", "$" + rec.amount));
+        }
+        if (rec.correct !== undefined) {
+          row.appendChild(element("span", "result-detail", rec.correct ? "answer is right" : "answer is not what the order needs"));
+        }
+        row.appendChild(element("span", "result-metrics", rec.steps + " calls, " + rec.sim + "s, $" + rec.cost));
+      }
+
+      function handleEvent(event) {
+        if (event.type === "ticket") {
+          var card = makeTicketCard(event);
+          var empty = feed.querySelector(".empty-feed");
+          if (empty) empty.remove();
+          feed.prepend(card);
+          cardsByTicket.set(event.ticket.id, card);
+          trimFeed();
+        } else if (event.type === "step") {
+          addStep(event);
+        } else if (event.type === "done") {
+          finishCard(event);
+        } else if (event.type === "control") {
+          addControlNote(event);
+        }
+      }
+
+      function repaint(state) {
+        currentState = state;
+        next = state.next;
+        (state.events || []).forEach(handleEvent);
+        var count = state.tickets || 0;
+        document.getElementById("ticket-count").textContent = count + " tickets" + (state.paused ? " (paused)" : "");
+        repaintVerdict(state.health || { verdict: "WAITING", rows: [], total: 0, caught: 0 });
+        repaintKpis(state.health || { rows: [] });
+        repaintControls(state);
+      }
+
+      function poll() {
+        fetch("/api/state?since=" + encodeURIComponent(next), { cache: "no-store" })
+          .then(function (response) {
+            if (!response.ok) throw new Error("state request failed");
+            return response.json();
+          })
+          .then(function (state) {
+            connectionError.classList.remove("visible");
+            repaint(state);
+          })
+          .catch(function () {
+            connectionError.textContent = "cannot reach the server";
+            connectionError.classList.add("visible");
+          })
+          .then(function () {
+            window.setTimeout(poll, 500);
+          });
+      }
+
+      function postControl(change) {
+        fetch("/api/control", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(change)
+        }).then(function (response) {
+          if (!response.ok) throw new Error("control request failed");
+          return response.json();
+        }).catch(function () {
+          connectionError.textContent = "cannot reach the server";
+          connectionError.classList.add("visible");
+        });
+      }
+
+      document.querySelectorAll("[data-kill-switch]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          postControl({ kill_switch: button.getAttribute("data-kill-switch") });
+        });
+      });
+
+      document.querySelectorAll("[data-setting]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var setting = button.getAttribute("data-setting");
+          var value = setting === "paused" ? !!(currentState && currentState.paused) : !!(currentState && currentState.settings && currentState.settings[setting]);
+          var change = {};
+          change[setting] = !value;
+          postControl(change);
+        });
+      });
+
+      poll();
+    }());
+  </script>
+</body>
+</html>

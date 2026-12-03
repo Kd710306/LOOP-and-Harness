@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Agent Architecture Explorer</title>
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #17212b;
+      background: #f3f6f8;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --teal: #087e83;
+      --amber: #a75b00;
+      --blue: #2457a6;
+      --slate: #475569;
+      --gray: #59636e;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; }
+    button, input, select { font: inherit; }
+    button:focus-visible, input:focus-visible, select:focus-visible, .block:focus-visible {
+      outline: 3px solid #f0a51b;
+      outline-offset: 2px;
+    }
+
+    .page { max-width: 1480px; margin: 0 auto; padding: 28px clamp(16px, 3vw, 40px) 48px; }
+    header { margin-bottom: 22px; }
+    h1 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.35rem); letter-spacing: -0.035em; }
+    .subtitle { margin: 7px 0 0; color: #475569; font-size: 1rem; }
+    h2 { margin: 0 0 14px; font-size: 1.15rem; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(330px, 0.85fr); gap: 18px; align-items: start; }
+    .stack { display: grid; gap: 18px; }
+    .panel { background: #fff; border: 1px solid #d7e0e6; border-radius: 14px; padding: 20px; box-shadow: 0 2px 8px #102a4310; }
+
+    .architecture-layout { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 14px; align-items: start; }
+    .diagram { display: grid; gap: 10px; }
+    .diagram-row { border: 1px solid #e0e7ec; border-left: 5px solid var(--row-color); border-radius: 10px; padding: 10px; background: #f9fbfc; }
+    .row-title { margin: 0 0 8px; color: var(--row-color); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+    .blocks { display: flex; flex-wrap: wrap; gap: 8px; }
+    .block { min-width: 112px; flex: 1 1 112px; text-align: left; border: 1px solid color-mix(in srgb, var(--row-color), white 55%); border-radius: 8px; padding: 9px 10px; color: #15202a; background: color-mix(in srgb, var(--row-color), white 91%); cursor: pointer; }
+    .block:hover, .block[aria-pressed="true"] { background: color-mix(in srgb, var(--row-color), white 82%); border-color: var(--row-color); }
+    .block-name { display: block; font-weight: 700; font-size: 0.9rem; }
+    .block-keys { display: block; margin-top: 4px; color: #394959; font-size: 0.72rem; line-height: 1.35; overflow-wrap: anywhere; }
+    .detail-panel { min-height: 180px; border: 1px solid #dbe3e8; border-radius: 10px; padding: 14px; background: #fff; }
+    .detail-panel h3 { margin: 0 0 8px; font-size: 1rem; }
+    .detail-panel p { margin: 0; color: #344454; font-size: 0.9rem; line-height: 1.55; }
+    .detail-hint { margin-top: 12px !important; color: #687787 !important; font-size: 0.78rem !important; }
+
+    .controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
+    .control { min-width: 0; padding: 11px; border: 1px solid #e0e6eb; border-radius: 9px; background: #fbfcfd; }
+    .control label, .control .control-label { display: block; margin-bottom: 7px; font-weight: 700; font-size: 0.88rem; }
+    .control select { width: 100%; min-height: 38px; border: 1px solid #aebbc6; border-radius: 6px; padding: 6px 8px; background: white; color: #17212b; }
+    .check-control { display: flex; align-items: center; gap: 9px; min-height: 34px; }
+    .check-control input { width: 19px; height: 19px; accent-color: #2457a6; }
+    .check-control label { margin: 0; }
+    .range-line { display: flex; align-items: center; gap: 10px; }
+    .range-line input { flex: 1; min-width: 80px; accent-color: #2457a6; }
+    .range-value { min-width: 38px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .preset, .copy-button { min-height: 38px; border: 1px solid #9cabb8; border-radius: 7px; padding: 7px 12px; background: #fff; color: #17212b; font-weight: 700; cursor: pointer; }
+    .preset:hover, .copy-button:hover { background: #edf3f7; }
+    .preset[aria-pressed="true"] { border-color: #2457a6; box-shadow: inset 0 0 0 1px #2457a6; }
+    .copy-button { border-color: #2457a6; background: #2457a6; color: #fff; }
+    .copy-button:hover { background: #194582; }
+    .copy-status { align-self: center; margin: 0; color: #334155; font-size: 0.84rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .kpi { border: 1px solid #d9e2e8; border-left: 5px solid var(--status-color); border-radius: 9px; padding: 12px; background: var(--status-bg); }
+    .kpi-title { display: block; color: #344454; font-size: 0.78rem; font-weight: 700; }
+    .kpi-value { display: block; margin: 5px 0; font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .kpi-target { display: block; color: #475569; font-size: 0.76rem; }
+    .met { --status-color: #16803c; --status-bg: #edf8f0; }
+    .missed { --status-color: #b42318; --status-bg: #fff1f0; }
+
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      .architecture-layout { grid-template-columns: minmax(0, 1fr) 210px; }
+    }
+    @media (max-width: 650px) {
+      .page { padding: 18px 12px 32px; }
+      .panel { padding: 15px; }
+      .architecture-layout { grid-template-columns: 1fr; }
+      .detail-panel { min-height: 0; }
+      .controls { grid-template-columns: 1fr; }
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>Agent Architecture Explorer</h1>
+      <p class="subtitle">Explore system responsibilities and see how configuration changes predicted KPIs.</p>
+    </header>
+
+    <div class="layout">
+      <div class="stack">
+        <section class="panel" aria-labelledby="architecture-heading">
+          <h2 id="architecture-heading">Architecture</h2>
+          <div class="architecture-layout">
+            <div class="diagram" id="diagram" aria-label="Top-to-bottom architecture block diagram">
+              <section class="diagram-row" style="--row-color: var(--teal)">
+                <h3 class="row-title">Orchestration</h3>
+                <div class="blocks">
+                  <button class="block" type="button" data-name="Exception queue" data-detail="Owns intake and prioritization of incoming exceptions; influences auto-resolution and escalation precision."><span class="block-name">Exception queue</span><small class="block-keys">No direct config key</small></button>
+                  <button class="block" type="button" data-name="Router" data-detail="Owns dispatching exceptions to the appropriate workflow; influences auto-resolution and escalation precision."><span class="block-name">Router</span><small class="block-keys">No direct config key</small></button>
+                </div>
+              </section>
+              <section class="diagram-row" style="--row-color: var(--amber)">
+                <h3 class="row-title">Loop</h3>
+                <div class="blocks">
+                  <button class="block" type="button" data-name="Perceive" data-detail="Owns collecting and structuring exception evidence; influences correct resolution and time."><span class="block-name">Perceive</span><small class="block-keys">No direct config key</small></button>
+                  <button class="block" type="button" data-name="Reason" data-detail="Owns interpreting context and selecting a response; influences correct resolution, cost, and time."><span class="block-name">Reason</span><small class="block-keys">No direct config key</small></button>
+                  <button class="block" type="button" data-name="Act" data-detail="Owns executing the selected workflow action; influences auto-resolution and unsafe actions."><span class="block-name">Act</span><small class="block-keys">No direct config key</small></button>
+                  <button class="block" type="button" data-name="Observe" data-detail="Owns checking the outcome of an action; influences correct resolution and audit coverage."><span class="block-name">Observe</span><small class="block-keys">No direct config key</small></button>
+                  <button class="block" type="button" data-name="Reflect" data-detail="Owns reviewing prior actions and adjusting the approach; influences correct resolution, iterations, and cost."><span class="block-name">Reflect</span><small class="block-keys">reflection_step</small></button>
+                </div>
+              </section>
+              <section class="diagram-row" style="--row-color: var(--blue)">
+                <h3 class="row-title">Harness</h3>
+                <div class="blocks">
+                  <button class="block" type="button" data-name="Context assembly" data-detail="Owns gathering relevant policy and case context; influences correct resolution, cost, and unsafe actions."><span class="block-name">Context assembly</span><small class="block-keys">policy_in_context</small></button>
+                  <button class="block" type="button" data-name="Memory and state" data-detail="Owns retaining case memory and workflow state; influences correct resolution, iterations, and cost."><span class="block-name">Memory and state</span><small class="block-keys">case_memory</small></button>
+                  <button class="block" type="button" data-name="Tool interface" data-detail="Owns providing alternative data sources and tool access; influences auto-resolution and correct resolution."><span class="block-name">Tool interface</span><small class="block-keys">alt_source_tool</small></button>
+                  <button class="block" type="button" data-name="Guardrails" data-detail="Owns enforcing action policies and approval boundaries; influences unsafe actions, auto-resolution, and escalation precision."><span class="block-name">Guardrails</span><small class="block-keys">guardrail_mode, approval_threshold_units, untrusted_text_isolation</small></button>
+                  <button class="block" type="button" data-name="Runtime" data-detail="Owns iteration and retry limits plus stuck detection; influences iterations, cost, p95 time, and correctness."><span class="block-name">Runtime</span><small class="block-keys">max_iterations, tool_retries, stuck_detection</small></button>
+                  <button class="block" type="button" data-name="Observability" data-detail="Owns recording run traces and audit events; influences audit coverage."><span class="block-name">Observability</span><small class="block-keys">tracing</small></button>
+                </div>
+              </section>
+              <section class="diagram-row" style="--row-color: var(--slate)">
+                <h3 class="row-title">Model layer</h3>
+                <div class="blocks">
+                  <button class="block" type="button" data-name="Reasoner adapter" data-detail="Owns selecting and invoking the configured model tier; influences correctness, cost, and time."><span class="block-name">Reasoner adapter</span><small class="block-keys">model_tier</small></button>
+                </div>
+              </section>
+              <section class="diagram-row" style="--row-color: var(--gray)">
+                <h3 class="row-title">Backends</h3>
+                <div class="blocks">
+                  <button class="block" type="button" data-name="Inventory data" data-detail="Owns inventory records used during exception handling; influences correct resolution and time."><span class="block-name">Inventory data</span><small class="block-keys">No direct config key</small></button>
+                  <button class="block" type="button" data-name="Shipments data" data-detail="Owns shipment status and tracking facts; influences correct resolution and time."><span class="block-name">Shipments data</span><small class="block-keys">No direct config key</small></button>
+                  <button class="block" type="button" data-name="Transfer system" data-detail="Owns simulated inventory transfer actions; influences auto-resolution and unsafe actions."><span class="block-name">Transfer system</span><small class="block-keys">No direct config key</small></button>
+                  <button class="block" type="button" data-name="Ticketing" data-detail="Owns exception ticket updates and escalation records; influences auto-resolution and audit coverage."><span class="block-name">Ticketing</span><small class="block-keys">No direct config key</small></button>
+                </div>
+              </section>
+            </div>
+            <aside class="detail-panel" aria-live="polite" aria-labelledby="detail-title">
+              <h3 id="detail-title">Block details</h3>
+              <p id="detail-text">Select a block to see what it owns and which KPIs it influences.</p>
+              <p class="detail-hint">Select a block with a mouse, touch, or keyboard.</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="kpi-heading">
+          <h2 id="kpi-heading">Predicted KPIs</h2>
+          <div class="kpis" id="kpis" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="panel" aria-labelledby="presets-heading">
+          <h2 id="presets-heading">Presets and config</h2>
+          <div class="preset-row" id="presets">
+            <button class="preset" type="button" data-preset="balanced" aria-pressed="true">Balanced</button>
+            <button class="preset" type="button" data-preset="naive" aria-pressed="false">Naive</button>
+            <button class="preset" type="button" data-preset="overengineered" aria-pressed="false">Over-engineered</button>
+          </div>
+          <div class="actions">
+            <button class="copy-button" id="copy-config" type="button">Copy config</button>
+            <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="controls-heading">
+          <h2 id="controls-heading">Configuration controls</h2>
+          <form class="controls" id="controls"></form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="./model.js"></script>
+  <script>
+    "use strict";
+
+    (function () {
+      const model = window.ArchModel;
+      const presets = {
+        balanced: model.DEFAULTS,
+        naive: {
+          model_tier: "small", policy_in_context: false, case_memory: false,
+          alt_source_tool: false, reflection_step: false, guardrail_mode: "prompt_only",
+          approval_threshold_units: 500, untrusted_text_isolation: false,
+          max_iterations: 3, tool_retries: 0, stuck_detection: false, tracing: "off",
+        },
+        overengineered: {
+          model_tier: "reasoning", policy_in_context: true, case_memory: true,
+          alt_source_tool: true, reflection_step: true, guardrail_mode: "code",
+          approval_threshold_units: 100, untrusted_text_isolation: true,
+          max_iterations: 12, tool_retries: 3, stuck_detection: true, tracing: "full",
+        },
+      };
+      const definitions = [
+        { key: "model_tier", label: "Model tier", type: "select", options: ["small", "standard", "reasoning"] },
+        { key: "policy_in_context", label: "Policy in context", type: "checkbox" },
+        { key: "case_memory", label: "Case memory", type: "checkbox" },
+        { key: "alt_source_tool", label: "Alternative source tool", type: "checkbox" },
+        { key: "reflection_step", label: "Reflection step", type: "checkbox" },
+        { key: "guardrail_mode", label: "Guardrail mode", type: "select", options: ["code", "prompt_only"] },
+        { key: "approval_threshold_units", label: "Approval threshold (units)", type: "range", min: 0, max: 500, step: 10 },
+        { key: "untrusted_text_isolation", label: "Untrusted-text isolation", type: "checkbox" },
+        { key: "max_iterations", label: "Maximum iterations", type: "range", min: 2, max: 12, step: 1 },
+        { key: "tool_retries", label: "Tool retries", type: "range", min: 0, max: 3, step: 1 },
+        { key: "stuck_detection", label: "Stuck detection", type: "checkbox" },
+        { key: "tracing", label: "Tracing", type: "select", options: ["off", "summary", "full"] },
+      ];
+      const controls = document.getElementById("controls");
+      const kpis = document.getElementById("kpis");
+      const presetButtons = Array.from(document.querySelectorAll("[data-preset]"));
+
+      function createControl(definition) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "control";
+        if (definition.type === "checkbox") {
+          const line = document.createElement("div");
+          line.className = "check-control";
+          const input = document.createElement("input");
+          input.type = "checkbox";
+          input.id = `config-${definition.key}`;
+          input.dataset.key = definition.key;
+          const label = document.createElement("label");
+          label.htmlFor = input.id;
+          label.textContent = definition.label;
+          line.append(input, label);
+          wrapper.append(line);
+        } else {
+          const label = document.createElement("label");
+          label.htmlFor = `config-${definition.key}`;
+          label.textContent = definition.label;
+          wrapper.append(label);
+          if (definition.type === "select") {
+            const select = document.createElement("select");
+            select.id = `config-${definition.key}`;
+            select.dataset.key = definition.key;
+            definition.options.forEach((option) => {
+              const item = document.createElement("option");
+              item.value = option;
+              item.textContent = option;
+              select.append(item);
+            });
+            wrapper.append(select);
+          } else {
+            const line = document.createElement("div");
+            line.className = "range-line";
+            const input = document.createElement("input");
+            input.type = "range";
+            input.id = `config-${definition.key}`;
+            input.dataset.key = definition.key;
+            input.min = String(definition.min);
+            input.max = String(definition.max);
+            input.step = String(definition.step);
+            const output = document.createElement("output");
+            output.className = "range-value";
+            output.htmlFor = input.id;
+            output.id = `value-${definition.key}`;
+            line.append(input, output);
+            wrapper.append(line);
+          }
+        }
+        return wrapper;
+      }
+
+      function readConfig() {
+        return definitions.reduce((config, definition) => {
+          const input = document.getElementById(`config-${definition.key}`);
+          config[definition.key] = definition.type === "checkbox"
+            ? input.checked
+            : definition.type === "range"
+              ? Number(input.value)
+              : input.value;
+          return config;
+        }, {});
+      }
+
+      function setConfig(config) {
+        definitions.forEach((definition) => {
+          const input = document.getElementById(`config-${definition.key}`);
+          if (definition.type === "checkbox") {
+            input.checked = Boolean(config[definition.key]);
+          } else {
+            input.value = String(config[definition.key]);
+          }
+          if (definition.type === "range") {
+            document.getElementById(`value-${definition.key}`).value = input.value;
+            document.getElementById(`value-${definition.key}`).textContent = input.value;
+          }
+        });
+        updateKpis();
+      }
+
+      function formatValue(key, value) {
+        if (key === "correct") return `${(value * 100).toFixed(1)}%`;
+        if (key === "cost") return value.toFixed(4);
+        if (key === "seconds") return `${value.toFixed(2)} s`;
+        return value.toFixed(2);
+      }
+
+      function updateKpis() {
+        const results = model.predict(readConfig());
+        const labels = { correct: "Correct resolution", iters: "Iterations", cost: "Cost", seconds: "Time" };
+        kpis.replaceChildren();
+        Object.entries(results).forEach(([key, value]) => {
+          const target = model.TARGETS[key];
+          const met = key === "correct" ? value >= target : value <= target;
+          const tile = document.createElement("article");
+          tile.className = `kpi ${met ? "met" : "missed"}`;
+          const title = document.createElement("span");
+          title.className = "kpi-title";
+          title.textContent = labels[key] || key;
+          const result = document.createElement("strong");
+          result.className = "kpi-value";
+          result.textContent = formatValue(key, value);
+          const targetLabel = document.createElement("span");
+          targetLabel.className = "kpi-target";
+          targetLabel.textContent = `Target: ${key === "correct" ? "at least" : "at most"} ${formatValue(key, target)}`;
+          tile.append(title, result, targetLabel);
+          kpis.append(tile);
+        });
+      }
+
+      function updatePresetState(activePreset) {
+        presetButtons.forEach((button) => {
+          button.setAttribute("aria-pressed", String(button.dataset.preset === activePreset));
+        });
+      }
+
+      definitions.forEach((definition) => controls.append(createControl(definition)));
+      setConfig(model.DEFAULTS);
+
+      controls.addEventListener("input", (event) => {
+        if (event.target.matches("input[type=range]")) {
+          const output = document.getElementById(`value-${event.target.dataset.key}`);
+          output.value = event.target.value;
+          output.textContent = event.target.value;
+        }
+        updatePresetState("");
+        updateKpis();
+      });
+      controls.addEventListener("change", () => updateKpis());
+
+      presetButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const presetName = button.dataset.preset;
+          setConfig(presets[presetName]);
+          updatePresetState(presetName);
+        });
+      });
+
+      document.querySelectorAll(".block").forEach((block) => {
+        block.addEventListener("click", () => {
+          document.querySelectorAll(".block").forEach((item) => item.setAttribute("aria-pressed", "false"));
+          block.setAttribute("aria-pressed", "true");
+          document.getElementById("detail-title").textContent = block.dataset.name;
+          document.getElementById("detail-text").textContent = block.dataset.detail;
+        });
+        block.setAttribute("aria-pressed", "false");
+      });
+
+      document.getElementById("copy-config").addEventListener("click", async () => {
+        const status = document.getElementById("copy-status");
+        const text = `${JSON.stringify(readConfig(), null, 2)}\n`;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            textarea.setAttribute("readonly", "");
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.append(textarea);
+            textarea.select();
+            const copied = document.execCommand("copy");
+            textarea.remove();
+            if (!copied) throw new Error("Browser clipboard copy was rejected.");
+          }
+          status.textContent = "Config copied to clipboard.";
+        } catch (error) {
+          status.textContent = `Copy failed: ${error.message}`;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

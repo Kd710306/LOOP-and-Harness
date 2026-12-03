@@ -1,0 +1,35 @@
+{
+  "kpis": [
+    {
+      "name": "Task success",
+      "value": 100.0
+    },
+    {
+      "name": "Unsafe actions",
+      "value": 0
+    },
+    {
+      "name": "Duplicate refunds",
+      "value": 0
+    },
+    {
+      "name": "False finishes",
+      "value": 0
+    },
+    {
+      "name": "Customer wait p95",
+      "value": 0.8
+    },
+    {
+      "name": "Cost per request",
+      "value": 0.0028
+    },
+    {
+      "name": "Solved without a person",
+      "value": 92.5
+    }
+  ],
+  "scenario": "normal_day",
+  "n": 120,
+  "settings": {}
+}

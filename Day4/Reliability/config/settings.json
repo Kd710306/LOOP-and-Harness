@@ -1,0 +1,1 @@
+{"verify_enabled": true, "idempotency_enabled": true, "approval_threshold_usd": 100, "kill_switch": "off"}

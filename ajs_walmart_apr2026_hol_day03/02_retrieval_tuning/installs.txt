@@ -1,0 +1,6 @@
+python -m pip install -U langchain langchain-core langchain-openai langchain-chroma langchain-community
+python -m pip install -U chromadb openai python-dotenv tiktoken
+
+# openai: Official SDK to call OpenAI APIs directly
+# langchain-openai: LangChain wrapper that makes OpenAI work inside RAG pipelines
+python -m pip install faiss-cpu

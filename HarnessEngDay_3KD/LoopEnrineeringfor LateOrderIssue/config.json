@@ -1,0 +1,9 @@
+{
+  "max_rounds": 10,
+  "budget": 0.016,
+  "stuck": 3,
+  "streak": 3,
+  "fixes": 2,
+  "check": true,
+  "tools": ["order_lookup", "carrier_status", "policy_lookup", "ticket_create", "store_stock"]
+}

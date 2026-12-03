@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0071ce" />
+    <title>Local Retail RAG Lab</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Retail RAG Lab home">
+        <span class="spark" aria-hidden="true">✳</span>
+        <span>Retail <span class="brand-light">RAG Lab</span></span>
+      </a>
+      <span class="demo-label">LOCAL OPEN MODEL · SYNTHETIC DATA</span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">LANGCHAIN · LANGGRAPH · CHROMADB</p>
+        <h1>Compare retrieval, not guesses.</h1>
+        <p class="subtitle">Run Simple RAG and Graph RAG against the same synthetic retail PDF and local open models.</p>
+      </section>
+
+      <section class="setup-grid" aria-label="Local runtime and PDF index status">
+        <article class="setup-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">LOCAL INFERENCE</p>
+              <h2>Open-source models</h2>
+            </div>
+            <span id="runtime-badge" class="status-badge">Checking…</span>
+          </div>
+          <p id="runtime-message" class="data-description">Checking local Ollama runtime and model availability…</p>
+          <div class="model-pills">
+            <span id="chat-model-pill">Qwen2.5 1.5B</span>
+            <span id="embedding-model-pill">all-MiniLM</span>
+          </div>
+          <p class="setup-help">Install Ollama, then run <code>ollama pull qwen2.5:1.5b</code> and <code>ollama pull all-minilm</code>.</p>
+        </article>
+        <article class="setup-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">SYNTHETIC RETAIL CORPUS</p>
+              <h2>PDF and vector index</h2>
+            </div>
+            <a class="text-link" href="/api/sample-pdf">Download PDF ↗</a>
+          </div>
+          <p id="index-status" class="data-description">Checking index status…</p>
+          <div class="index-actions">
+            <span id="pdf-pages" class="node-count">220-page PDF</span>
+            <button type="button" class="button button-primary" id="build-index">Build vector index</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="pipeline-card" aria-labelledby="pipeline-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">RECOMMENDED QUICK-PROTOTYPE PIPELINE</p>
+            <h2 id="pipeline-heading">PDF to retrieval-ready evidence</h2>
+          </div>
+          <span id="pipeline-state" class="node-count">Index required</span>
+        </div>
+        <div class="pipeline-steps">
+          <article class="pipeline-step"><span>01</span><strong>Datatype</strong><small>Native-text PDF</small></article>
+          <i aria-hidden="true">→</i>
+          <article class="pipeline-step"><span>02</span><strong>Chunking</strong><small>Page-aware · 220 tokens</small></article>
+          <i aria-hidden="true">→</i>
+          <article class="pipeline-step"><span>03</span><strong>Tokenization</strong><small>Word/punctuation split</small></article>
+          <i aria-hidden="true">→</i>
+          <article class="pipeline-step"><span>04</span><strong>Embedding</strong><small>all-MiniLM · Ollama</small></article>
+          <i aria-hidden="true">→</i>
+          <article class="pipeline-step"><span>05</span><strong>Indexing</strong><small>Cosine similarity</small></article>
+          <i aria-hidden="true">→</i>
+          <article class="pipeline-step"><span>06</span><strong>Vector DB</strong><small>Persistent ChromaDB</small></article>
+        </div>
+        <p class="pipeline-note">The included PDF is generated synthetic data (220 pages), not an official Walmart document or live business dataset.</p>
+      </section>
+
+      <div class="tabs" role="tablist" aria-label="RAG lab views">
+        <button id="conversation-tab" class="tab-button active" type="button" role="tab" aria-selected="true" aria-controls="conversation-panel" tabindex="0" data-tab="conversation">Conversational</button>
+        <button id="workflow-tab" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="workflow-panel" tabindex="-1" data-tab="workflow">LangGraph workflow</button>
+        <button id="graph-tab" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="graph-panel" tabindex="-1" data-tab="graph">Spherical graph</button>
+        <button id="benchmark-tab" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="benchmark-panel" tabindex="-1" data-tab="benchmark">RAG KPI comparison</button>
+      </div>
+
+      <section id="conversation-panel" class="tab-panel" role="tabpanel" aria-labelledby="conversation-tab">
+        <div class="workspace" aria-label="Retail RAG chat">
+          <div class="chat-card">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">LOCAL RETAIL ASSISTANT</p>
+                <h2>Ask the sample corpus</h2>
+              </div>
+              <span class="framework-chip">Qwen2.5 1.5B · local</span>
+            </div>
+            <label class="model-label" for="chat-mode">Retrieval approach</label>
+            <select id="chat-mode" class="model-input">
+              <option value="graph">Graph RAG</option>
+              <option value="simple">Simple RAG</option>
+            </select>
+            <form id="question-form">
+              <label class="sr-only" for="question">Your question</label>
+              <textarea id="question" rows="3" placeholder="In report R-0001, how many units of Great Value Whole Milk are on hand?" required></textarea>
+              <div class="form-footer">
+                <span>Answers cite synthetic PDF pages</span>
+                <button type="submit" class="button button-primary" id="ask-button">Ask local model <span aria-hidden="true">→</span></button>
+              </div>
+            </form>
+            <div id="answer" class="answer hidden" aria-live="polite"></div>
+          </div>
+
+          <aside class="data-card">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">SAMPLE CORPUS</p>
+                <h2>Retail knowledge graph</h2>
+              </div>
+              <span class="node-count" id="node-count">Loading…</span>
+            </div>
+            <p class="data-description">Synthetic store, department, product, and supplier facts are related to the 220-page PDF report corpus.</p>
+            <div id="data-list" class="data-list"></div>
+            <div class="sample-questions">
+              <p class="eyebrow">TRY ASKING</p>
+              <button type="button" class="suggestion">In report R-0001, what is the on-hand inventory for Great Value Whole Milk, 1 gallon at Walmart Supercenter 2048?</button>
+              <button type="button" class="suggestion">Which supplier provides Onn 55 inch 4K Roku Smart TV?</button>
+              <button type="button" class="suggestion">What is the reorder point and lead time for the report R-0006 item?</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="workflow-panel" class="tab-panel hidden" role="tabpanel" aria-labelledby="workflow-tab">
+        <div class="panel-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">COMPLETE DATA AND QUERY FLOW</p>
+              <h2>PDF ingestion + LangGraph inference</h2>
+            </div>
+            <span class="framework-chip">Disable stages for testing</span>
+          </div>
+          <p class="workflow-description">Ingestion is explicit and reproducible; at query time LangGraph selects the Simple RAG or Graph RAG branch and calls the local models shown below.</p>
+          <p class="workflow-subheading">Knowledge-base ingestion</p>
+          <div class="workflow-flow ingestion-flow" aria-label="PDF ingestion workflow with selected models">
+            <article class="workflow-node"><span class="node-kicker">DATA TYPE</span><h3>220-page PDF</h3><p>Native text, one synthetic retail report per page.</p><span class="fixed-stage">Source</span></article>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <article class="workflow-node"><span class="node-kicker">EXTRACTION</span><h3>pypdf</h3><p>Extract page text and preserve page/report citations.</p><span class="fixed-stage">Parse each page</span></article>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <article class="workflow-node"><span class="node-kicker">CHUNKING</span><h3>LangChain splitter</h3><p>Recursive, page-aware chunks: 220 tokens with 35-token overlap.</p><span class="fixed-stage">No page crossing</span></article>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <article class="workflow-node"><span class="node-kicker">TOKENIZATION</span><h3>Word/punctuation</h3><p>Lightweight tokenizer sizes chunks; model applies its subword tokenizer.</p><span class="fixed-stage">Regex</span></article>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <article class="workflow-node"><span class="node-kicker">EMBEDDING MODEL</span><h3>all-MiniLM</h3><p>OllamaEmbeddings creates local vector representations.</p><span class="fixed-stage">Open source · local</span></article>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <article class="workflow-node"><span class="node-kicker">VECTOR DATABASE</span><h3>ChromaDB</h3><p>Persistent local index using cosine similarity.</p><span class="fixed-stage">Index chunks + metadata</span></article>
+          </div>
+          <p class="workflow-subheading query-flow-heading">Query-time LangGraph workflow</p>
+          <div class="workflow-flow query-flow">
+            <div class="flow-terminal">QUERY</div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <article class="workflow-node"><span class="node-kicker">QUERY EMBEDDING</span><h3>all-MiniLM</h3><p>Embed the question locally using the same model as ingestion.</p><span class="fixed-stage">Ollama</span></article>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <article class="workflow-node"><span class="node-kicker">RETRIEVAL · CHROMADB</span><h3>Vector search</h3><p>Simple: top 5. Graph: 3 seed chunks before graph enrichment.</p><span class="fixed-stage">Cosine nearest neighbors</span></article>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <article class="workflow-node" data-workflow-node="graph_expansion">
+              <span class="node-kicker">OPTIONAL · GRAPH RAG</span><h3>Expand relationships</h3><p>One-hop entity traversal adds up to two related chunks and graph facts.</p>
+              <div class="node-control"><span data-node-status>Enabled</span><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Disable graph expansion" data-workflow-toggle="graph_expansion"><span></span></button></div>
+            </article>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <article class="workflow-node" data-workflow-node="llm_synthesis">
+              <span class="node-kicker">CHAT MODEL · LANGCHAIN</span><h3>Qwen2.5 1.5B</h3><p>ChatOllama grounds a short answer in evidence and returns page citations.</p>
+              <div class="node-control"><span data-node-status>Enabled</span><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Disable local LLM synthesis" data-workflow-toggle="llm_synthesis"><span></span></button></div>
+            </article>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <div class="flow-terminal">ANSWER + SOURCES</div>
+          </div>
+          <p class="workflow-description">Turn off graph expansion to run the simple vector baseline. Turn off synthesis to inspect retrieved evidence without generating an answer.</p>
+          <form id="workflow-form" class="workflow-test">
+            <label for="workflow-question">Workflow test question</label>
+            <div class="workflow-test-row">
+              <input id="workflow-question" value="In report R-0001, what is the on-hand inventory for Great Value Whole Milk, 1 gallon at Walmart Supercenter 2048?" />
+              <button class="button button-primary" id="workflow-run" type="submit">Run workflow <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+          <div id="workflow-result" class="workflow-result hidden" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="graph-panel" class="tab-panel hidden" role="tabpanel" aria-labelledby="graph-tab">
+        <div class="panel-card graph-panel-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">SYNTHETIC ENTITY GRAPH</p>
+              <h2>Retail graph sphere</h2>
+            </div>
+            <button id="reset-sphere" type="button" class="button button-secondary">Reset view</button>
+          </div>
+          <p class="data-description">Drag to rotate. Select a node to inspect it. The sphere includes every synthetic entity, all 220 report pages, and every indexed chunk linked to its report and related retail entities.</p>
+          <div class="graph-layout">
+            <div class="sphere-wrap">
+              <canvas id="graph-canvas" aria-label="Rotatable spherical graph of the synthetic retail sample"></canvas>
+              <div class="graph-legend" aria-label="Filter visible node types">
+                <label class="graph-filter"><input type="checkbox" data-graph-filter="store" checked /><i class="legend-dot store"></i>Store</label>
+                <label class="graph-filter"><input type="checkbox" data-graph-filter="department" checked /><i class="legend-dot department"></i>Department</label>
+                <label class="graph-filter"><input type="checkbox" data-graph-filter="product" checked /><i class="legend-dot product"></i>Product</label>
+                <label class="graph-filter"><input type="checkbox" data-graph-filter="supplier" checked /><i class="legend-dot supplier"></i>Supplier</label>
+                <label class="graph-filter"><input type="checkbox" data-graph-filter="document" checked /><i class="legend-dot document"></i>PDF report</label>
+                <label class="graph-filter"><input type="checkbox" data-graph-filter="chunk" checked /><i class="legend-dot chunk"></i>Vector chunk</label>
+              </div>
+            </div>
+            <aside class="node-inspector" id="node-inspector" aria-live="polite">
+              <p class="eyebrow">SELECTED NODE</p>
+              <h3 id="inspector-title">Choose a point on the sphere</h3>
+              <p id="inspector-type" class="inspector-type">Loading sample entities…</p>
+              <label class="sr-only" for="graph-node-select">Select a graph entity</label>
+              <select id="graph-node-select" class="graph-node-select"><option value="">Select an entity…</option></select>
+              <dl id="inspector-properties"></dl>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="benchmark-panel" class="tab-panel hidden" role="tabpanel" aria-labelledby="benchmark-tab">
+        <div class="panel-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">FIXED GROUNDED TEST SET · SAME LOCAL MODEL</p>
+              <h2>Simple RAG vs Graph RAG</h2>
+            </div>
+            <button id="run-benchmark" class="button button-primary" type="button">Run comparison <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="data-description">Both methods answer the same eight questions from the same PDF index using Qwen2.5 1.5B. Simple RAG retrieves five vector matches; Graph RAG uses three vector seeds plus up to two graph-related chunks.</p>
+          <div id="benchmark-progress" class="benchmark-progress hidden" aria-live="polite">
+            <div class="progress-track"><span id="progress-fill"></span></div>
+            <span id="progress-label">Waiting…</span>
+          </div>
+          <div id="benchmark-error" class="benchmark-error hidden" role="alert"></div>
+          <div id="benchmark-results" class="table-wrap">
+            <table class="metrics-table">
+              <thead><tr><th>Metric</th><th>Simple RAG</th><th>Graph RAG</th><th>Better</th></tr></thead>
+              <tbody>
+                <tr><th>Word error rate (WER) ↓</th><td data-metric="wer_percent" data-method="simple">—</td><td data-metric="wer_percent" data-method="graph">—</td><td data-winner="wer_percent">—</td></tr>
+                <tr><th>Answer accuracy ↑</th><td data-metric="accuracy_percent" data-method="simple">—</td><td data-metric="accuracy_percent" data-method="graph">—</td><td data-winner="accuracy_percent">—</td></tr>
+                <tr><th>Evidence recall@5 ↑</th><td data-metric="recall_at_5_percent" data-method="simple">—</td><td data-metric="recall_at_5_percent" data-method="graph">—</td><td data-winner="recall_at_5_percent">—</td></tr>
+                <tr><th>Throughput (queries/sec) ↑</th><td data-metric="throughput_qps" data-method="simple">—</td><td data-metric="throughput_qps" data-method="graph">—</td><td data-winner="throughput_qps">—</td></tr>
+                <tr><th>Mean latency (ms) ↓</th><td data-metric="mean_latency_ms" data-method="simple">—</td><td data-metric="mean_latency_ms" data-method="graph">—</td><td data-winner="mean_latency_ms">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <details class="metric-definitions">
+            <summary>How these prototype KPIs are calculated</summary>
+            <ul>
+              <li><b>WER:</b> word-level edit distance from the reference answer, divided by reference word count; lower is better.</li>
+              <li><b>Accuracy:</b> all expected answer terms are present in the generated answer; this is a deterministic proxy, not human grading.</li>
+              <li><b>Recall@5:</b> fraction of known relevant PDF pages found in the retrieved evidence; both methods provide up to five chunks.</li>
+              <li><b>Throughput:</b> completed benchmark questions per measured pipeline second. <b>Latency:</b> end-to-end average per question, including retrieval and local generation.</li>
+            </ul>
+            <p>These are prototype measurements on eight synthetic questions and are not production or generalizable model-quality claims.</p>
+          </details>
+          <div id="question-results" class="question-results"></div>
+        </div>
+      </section>
+      <p class="footnote">Synthetic Walmart-style sample content is fictional and not affiliated with Walmart. All inference and embeddings use local open-source models through Ollama.</p>
+    </main>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

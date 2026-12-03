@@ -1,0 +1,106 @@
+[
+  {
+    "id": "inventory-R-0001",
+    "question": "In report R-0001, what is the on-hand inventory for Great Value Whole Milk, 1 gallon at Walmart Supercenter 2048?",
+    "reference_answer": "Great Value Whole Milk, 1 gallon has 41 units on hand at Walmart Supercenter 2048 in report R-0001.",
+    "expected_terms": [
+      "Great Value Whole Milk, 1 gallon",
+      "41",
+      "Walmart Supercenter 2048"
+    ],
+    "relevant_pages": [
+      1
+    ]
+  },
+  {
+    "id": "inventory-R-0006",
+    "question": "In report R-0006, what is the on-hand inventory for Mainstays Ceramic Table Lamp at Walmart Supercenter 5230?",
+    "reference_answer": "Mainstays Ceramic Table Lamp has 126 units on hand at Walmart Supercenter 5230 in report R-0006.",
+    "expected_terms": [
+      "Mainstays Ceramic Table Lamp",
+      "126",
+      "Walmart Supercenter 5230"
+    ],
+    "relevant_pages": [
+      6
+    ]
+  },
+  {
+    "id": "inventory-R-0011",
+    "question": "In report R-0011, what is the on-hand inventory for Equate Flexible Fabric Bandages, 100 count at Walmart Supercenter 2048?",
+    "reference_answer": "Equate Flexible Fabric Bandages, 100 count has 92 units on hand at Walmart Supercenter 2048 in report R-0011.",
+    "expected_terms": [
+      "Equate Flexible Fabric Bandages, 100 count",
+      "92",
+      "Walmart Supercenter 2048"
+    ],
+    "relevant_pages": [
+      11
+    ]
+  },
+  {
+    "id": "inventory-R-0016",
+    "question": "In report R-0016, what is the on-hand inventory for Great Value Ground Coffee, 24 oz at Walmart Supercenter 5230?",
+    "reference_answer": "Great Value Ground Coffee, 24 oz has 58 units on hand at Walmart Supercenter 5230 in report R-0016.",
+    "expected_terms": [
+      "Great Value Ground Coffee, 24 oz",
+      "58",
+      "Walmart Supercenter 5230"
+    ],
+    "relevant_pages": [
+      16
+    ]
+  },
+  {
+    "id": "inventory-R-0021",
+    "question": "In report R-0021, what is the on-hand inventory for Mainstays Cotton Sheet Set, Queen at Walmart Supercenter 2048?",
+    "reference_answer": "Mainstays Cotton Sheet Set, Queen has 24 units on hand at Walmart Supercenter 2048 in report R-0021.",
+    "expected_terms": [
+      "Mainstays Cotton Sheet Set, Queen",
+      "24",
+      "Walmart Supercenter 2048"
+    ],
+    "relevant_pages": [
+      21
+    ]
+  },
+  {
+    "id": "inventory-R-0026",
+    "question": "In report R-0026, what is the on-hand inventory for Mega Bloks First Builders Playset at Walmart Supercenter 5230?",
+    "reference_answer": "Mega Bloks First Builders Playset has 109 units on hand at Walmart Supercenter 5230 in report R-0026.",
+    "expected_terms": [
+      "Mega Bloks First Builders Playset",
+      "109",
+      "Walmart Supercenter 5230"
+    ],
+    "relevant_pages": [
+      26
+    ]
+  },
+  {
+    "id": "inventory-R-0031",
+    "question": "In report R-0031, what is the on-hand inventory for Great Value Honey Oats Cereal, 18 oz at Walmart Supercenter 2048?",
+    "reference_answer": "Great Value Honey Oats Cereal, 18 oz has 75 units on hand at Walmart Supercenter 2048 in report R-0031.",
+    "expected_terms": [
+      "Great Value Honey Oats Cereal, 18 oz",
+      "75",
+      "Walmart Supercenter 2048"
+    ],
+    "relevant_pages": [
+      31
+    ]
+  },
+  {
+    "id": "inventory-R-0036",
+    "question": "In report R-0036, what is the on-hand inventory for George Mens Crew Neck T Shirt at Walmart Supercenter 5230?",
+    "reference_answer": "George Mens Crew Neck T Shirt has 41 units on hand at Walmart Supercenter 5230 in report R-0036.",
+    "expected_terms": [
+      "George Mens Crew Neck T Shirt",
+      "41",
+      "Walmart Supercenter 5230"
+    ],
+    "relevant_pages": [
+      36
+    ]
+  }
+]

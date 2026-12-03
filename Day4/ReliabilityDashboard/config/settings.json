@@ -1,0 +1,10 @@
+{
+  "verify_enabled": true,
+  "idempotency_enabled": true,
+  "approval_limit_usd": 100,
+  "kill_switch": "off",
+  "max_steps": 6,
+  "stuck_detection": true,
+  "tool_retries": 1,
+  "stock_outage": false
+}
