@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>Walmart Harness Control Room</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="control-room">
+    <header class="topbar panel">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">W</div>
+        <div><p class="eyebrow">AGENT OPERATIONS / SYNTHETIC ENVIRONMENT</p><h1>Walmart Harness Control Room</h1></div>
+      </div>
+      <div class="header-meta">
+        <div class="header-stat"><span class="eyebrow">LOCAL TIME</span><strong id="clock">--:--:--</strong></div>
+        <div class="header-stat"><span class="eyebrow">RUNTIME</span><span id="runtime-badge" class="status-pill offline"><i></i> OFFLINE</span></div>
+        <div class="header-stat mode-stat"><span class="eyebrow">MODE / MODEL</span><strong><span id="mode-label">MOCK</span><b class="slash">/</b><span id="model-label">—</span></strong><small id="openai-count" hidden>0 / 0 calls</small></div>
+        <div id="verdict" class="verdict-badge verdict-amber"><span class="verdict-dot"></span><span id="verdict-label">AMBER</span></div>
+      </div>
+    </header>
+
+    <section class="controls panel" aria-label="Harness controls">
+      <div class="control-group"><label for="mode">MODE</label><select id="mode"><option value="mock">Mock</option><option value="openai">OpenAI</option></select></div>
+      <div class="control-group flow-mode-control"><label for="flow-mode">FLOW MODE</label><select id="flow-mode"><option>Synchronous</option><option>Asynchronous</option><option>Federated</option></select></div>
+      <div class="control-group model-control"><label for="model">MODEL</label><select id="model" disabled><option>Loading models…</option></select></div>
+      <div class="control-group"><label for="scenario">SCENARIO</label><select id="scenario"><option>normal_day</option><option>black_friday_surge</option><option>carrier_outage</option><option>inventory_slow</option><option>prompt_injection_attack</option><option>duplicate_retry_storm</option><option>context_overflow</option><option>mixed_chaos</option></select></div>
+      <div class="control-group"><label for="rpm">REQ / MIN</label><select id="rpm"><option>6</option><option>12</option><option>30</option><option>60</option></select></div>
+      <div class="control-group"><label for="guardrail">GUARDRAIL</label><select id="guardrail"><option value="code">Code</option><option value="prompt_only">Prompt only</option></select></div>
+      <div class="control-group"><label for="context-budget">CONTEXT</label><select id="context-budget"><option value="2000">2,000 tokens</option><option value="4000">4,000 tokens</option><option value="8000">8,000 tokens</option></select></div>
+      <div class="control-group"><label for="approval-threshold">APPROVAL $</label><select id="approval-threshold"><option value="0">$0</option><option value="50">$50</option><option value="100">$100</option><option value="250">$250</option></select></div>
+      <div class="control-group"><label for="retries">RETRIES</label><select id="retries"><option>0</option><option>1</option><option>2</option><option>3</option></select></div>
+      <div class="control-group"><label for="circuit">CIRCUIT</label><select id="circuit"><option value="true">On</option><option value="false">Off</option></select></div>
+      <div class="control-group"><label for="idempotency">IDEMPOTENCY</label><select id="idempotency"><option value="true">On</option><option value="false">Off</option></select></div>
+      <div class="control-group"><label for="window">WINDOW</label><select id="window"><option value="60">1 minute</option><option value="300">5 minutes</option><option value="900">15 minutes</option></select></div>
+      <div class="control-group loop-control"><label for="loop-max">LOOP CAP</label><select id="loop-max"><option>1</option><option>2</option><option>4</option><option>6</option><option>8</option></select></div>
+      <div class="control-group loop-control"><label for="loop-budget">LOOP BUDGET</label><select id="loop-budget"><option value="0.004">$0.004</option><option value="0.01">$0.010</option><option value="0.02">$0.020</option><option value="0.05">$0.050</option></select></div>
+      <div class="control-group loop-control"><label for="loop-stuck">STUCK</label><select id="loop-stuck"><option>0</option><option>2</option><option>3</option><option>5</option></select></div>
+      <div class="control-group loop-control"><label for="loop-streak">FAILURE STREAK</label><select id="loop-streak"><option>0</option><option>2</option><option>3</option><option>5</option></select></div>
+      <div class="control-group loop-control"><label for="loop-repairs">REPAIRS</label><select id="loop-repairs"><option>0</option><option>1</option><option>2</option></select></div>
+      <div class="control-group loop-control"><label for="loop-verify">VERIFY</label><select id="loop-verify"><option value="true">On</option><option value="false">Off</option></select></div>
+      <div class="control-group"><label for="region">REGION</label><select id="region"><option value="All">All regions</option><option>West</option><option>Central</option><option>East</option></select></div>
+      <div class="control-group fault-control"><label for="fault-tool">FAULT TOOL</label><select id="fault-tool"><option value="none">None</option><option value="inventory_lookup">Inventory</option><option value="order_status">Order status</option><option value="carrier_eta">Carrier ETA</option><option value="price_check">Price check</option><option value="policy_search">Policy search</option><option value="ticket_create">Ticket create</option></select></div>
+      <div class="control-group"><label for="fault-type">FAULT TYPE</label><select id="fault-type"><option>none</option><option>latency</option><option>error</option><option>timeout</option><option>bad_data</option></select></div>
+      <div class="action-buttons">
+        <button id="start-button" class="button primary">Start</button><button id="pause-button" class="button">Pause</button><button id="reset-button" class="button">Reset</button>
+        <button id="inject-button" class="button warn">Inject fault</button><button id="clear-faults-button" class="button">Clear faults</button><button id="checks-button" class="button">Run all checks</button><button id="export-button" class="button">Export report</button>
+      </div>
+      <p id="control-message" class="control-message" role="status"></p>
+    </section>
+
+    <section class="flow-summary panel" aria-label="Current flow metrics">
+      <div class="panel-heading"><div><p class="eyebrow">FLOW TELEMETRY</p><h2 id="flow-summary-title">Synchronous</h2></div><span class="live-caption">CURRENT FLOW</span></div>
+      <div class="flow-metrics">
+        <div><span>SECONDS / REQUEST</span><strong id="flow-seconds">0.00s</strong></div>
+        <div><span>TOOL SUCCESS</span><strong id="flow-tool-success">0.0%</strong></div>
+        <div><span>ROWS MOVED</span><strong id="flow-rows">0</strong></div>
+        <div><span>PARTIAL RESULTS</span><strong id="flow-partial">0</strong></div>
+      </div>
+    </section>
+
+    <section id="kpi-grid" class="kpi-grid" aria-label="Key performance indicators"></section>
+
+    <section class="panel loop-panel" aria-label="Loop controller telemetry">
+      <div class="panel-heading"><div><p class="eyebrow">LOOP CONTROLLER</p><h2>Loop KPIs</h2></div><span class="live-caption">CAP / BUDGET / BRAKES</span></div>
+      <div id="loop-kpi-grid" class="loop-kpi-grid"></div>
+    </section>
+
+    <section class="workspace">
+      <article class="panel feed-panel">
+        <div class="panel-heading"><div><p class="eyebrow">TRAFFIC / LAST 50</p><h2>Live request feed</h2></div><span id="request-count" class="count-pill">0 REQUESTS</span></div>
+        <div class="feed-head"><span>TIME / ID</span><span>INTENT / LOOP TIMELINE</span><span>STATUS / STOP REASON</span><span>LATENCY / COST</span></div>
+        <div id="request-feed" class="request-feed"><div class="empty-state">Waiting for requests…</div></div>
+      </article>
+
+      <article class="panel pipeline-panel">
+        <div class="panel-heading"><div><p class="eyebrow">DECISION PATH</p><h2>Pipeline</h2></div><span class="live-caption">LIVE TRACE</span></div>
+        <div id="pipeline" class="pipeline"></div>
+      </article>
+
+      <article class="panel tools-panel">
+        <div class="panel-heading"><div><p class="eyebrow">HEALTH / RELIABILITY</p><h2>Tool health</h2></div><span id="tool-health-region" class="region-caption">ALL REGIONS</span></div>
+        <div id="tool-grid" class="tool-grid"></div>
+      </article>
+
+      <article class="panel context-panel">
+        <div class="panel-heading"><div><p class="eyebrow">TOKEN ECONOMY</p><h2>Context and cost</h2></div></div>
+        <div class="context-content">
+          <div class="gauge-wrap"><svg id="headroom-gauge" viewBox="0 0 160 95" role="img" aria-label="Context headroom gauge"><path class="gauge-track" d="M 14 82 A 66 66 0 0 1 146 82"/><path id="gauge-value" class="gauge-value" d="M 14 82 A 66 66 0 0 1 146 82"/></svg><strong id="headroom-value" class="gauge-number">—%</strong><span class="gauge-caption">HEADROOM</span></div>
+          <div class="token-block"><div class="split-label"><span>TOKENS USED</span><strong id="token-label">0 / 0</strong></div><div class="meter"><span id="token-meter"></span></div><div class="cost-totals"><div><span>TOTAL COST</span><strong id="cost-total">$0.0000</strong></div><div><span>PER REQUEST</span><strong id="cost-request">$0.0000</strong></div></div><div id="openai-usage" class="openai-usage" hidden><span>OPENAI CALLS</span><strong id="openai-usage-value">0 / 0</strong><div class="meter"><span id="openai-meter"></span></div></div></div>
+        </div>
+      </article>
+
+      <article class="panel events-panel">
+        <div class="panel-heading"><div><p class="eyebrow">SAFETY / HUMAN REVIEW</p><h2>Guard and approval events</h2></div><span id="event-count" class="count-pill">0 EVENTS</span></div>
+        <div id="approval-list" class="approval-list"></div>
+        <div id="guard-feed" class="guard-feed"><div class="empty-state">No guard or approval events yet.</div></div>
+      </article>
+
+      <article class="panel checks-panel">
+        <div class="panel-heading"><div><p class="eyebrow">VALIDATION</p><h2>Checks</h2></div><span class="count-pill">STAGE 7</span></div>
+        <div id="checks-result" class="checks-result"><div class="check-idle">Run the checks suite to review the current harness.</div></div>
+      </article>
+    </section>
+  </main>
+
+  <aside id="trace-drawer" class="trace-drawer" aria-hidden="true">
+    <div class="drawer-header"><div><p class="eyebrow">REQUEST TRACE</p><h2 id="drawer-title">Request details</h2></div><button id="drawer-close" class="icon-button" aria-label="Close trace drawer">×</button></div>
+    <div id="drawer-content" class="drawer-content"><div class="empty-state">Select a request to inspect its trace.</div></div>
+  </aside>
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

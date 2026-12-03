@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1260" viewBox="0 0 1800 1260" role="img" aria-labelledby="title desc">
+  <title id="title">Walmart Harness Engineering Workflow</title>
+  <desc id="desc">Flow diagram showing dashboard controls, simulator, guards, models, gateway, tools, tracing, metrics, verdicts and checks.</desc>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#0b1220"/><stop offset="1" stop-color="#101d31"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#55dff5"/></marker>
+    <style>
+      .title{font:700 28px system-ui,sans-serif;fill:#e8f5ff}.subtitle{font:13px monospace;fill:#7f98b6}
+      .box{fill:#102238;stroke:#39e8ff;stroke-width:2;rx:10;filter:url(#glow)}
+      .green{stroke:#43f5a4}.amber{stroke:#ffbf5b}.red{stroke:#ff6179}.purple{stroke:#b994ff}
+      .label{font:700 14px system-ui,sans-serif;fill:#e8f5ff;text-anchor:middle}.small{font:11px monospace;fill:#9eb8d2;text-anchor:middle}
+      .line{fill:none;stroke:#55dff5;stroke-width:2;marker-end:url(#arrow)}.dashed{stroke-dasharray:7 6}
+      .section{font:700 12px monospace;letter-spacing:2px;fill:#39e8ff}
+    </style>
+  </defs>
+  <rect width="1800" height="1260" fill="url(#bg)"/>
+  <path d="M0 80H1800M0 180H1800M0 280H1800M0 380H1800M0 480H1800M0 580H1800M0 680H1800M0 780H1800M0 880H1800M0 980H1800M0 1080H1800M0 1180H1800M100 0V1260M300 0V1260M500 0V1260M700 0V1260M900 0V1260M1100 0V1260M1300 0V1260M1500 0V1260M1700 0V1260" stroke="#39e8ff" opacity=".06"/>
+  <text x="70" y="52" class="title">Walmart Harness Engineering Workflow</text>
+  <text x="70" y="75" class="subtitle">synthetic retail agent • safety, reliability, observability and model controls</text>
+
+  <text x="70" y="115" class="section">CONTROL PLANE</text>
+  <rect x="70" y="135" width="260" height="70" class="box"/>
+  <text x="200" y="165" class="label">Control Room UI</text><text x="200" y="187" class="small">controls • feed • KPIs • approvals</text>
+  <rect x="390" y="135" width="260" height="70" class="box"/>
+  <text x="520" y="165" class="label">API endpoints</text><text x="520" y="187" class="small">stream • control • fault • trace</text>
+  <rect x="710" y="135" width="260" height="70" class="box green"/>
+  <text x="840" y="165" class="label">Simulator</text><text x="840" y="187" class="small">scenario profiles + workload</text>
+  <rect x="1030" y="135" width="300" height="70" class="box amber"/>
+  <text x="1180" y="165" class="label">Fault injection</text><text x="1180" y="187" class="small">latency • error • timeout • bad_data</text>
+  <path d="M330 170H390M650 170H710M970 170H1030" class="line"/>
+
+  <text x="70" y="270" class="section">AGENT EXECUTION PATH</text>
+  <rect x="70" y="290" width="240" height="74" class="box green"/><text x="190" y="320" class="label">Input guard</text><text x="190" y="342" class="small">PII redaction + injection block</text>
+  <rect x="350" y="290" width="240" height="74" class="box"/><text x="470" y="320" class="label">Context builder</text><text x="470" y="342" class="small">budget • trim • headroom</text>
+  <rect x="630" y="290" width="260" height="74" class="box purple"/><text x="760" y="320" class="label">Model adapter</text><text x="760" y="342" class="small">MockLLM or capped OpenAILLM</text>
+  <rect x="930" y="290" width="240" height="74" class="box"/><text x="1050" y="320" class="label">Agent loop</text><text x="1050" y="342" class="small">iterations + stuck detection</text>
+  <rect x="1210" y="290" width="240" height="74" class="box green"/><text x="1330" y="320" class="label">Output guard</text><text x="1330" y="342" class="small">policy + safe response</text>
+  <path d="M310 327H350M590 327H630M890 327H930M1170 327H1210" class="line"/>
+
+  <text x="70" y="430" class="section">TOOL GATEWAY</text>
+  <rect x="70" y="450" width="180" height="70" class="box"/><text x="160" y="480" class="label">Allow-list</text><text x="160" y="502" class="small">known tools only</text>
+  <rect x="280" y="450" width="180" height="70" class="box"/><text x="370" y="480" class="label">Schema</text><text x="370" y="502" class="small">args + result validation</text>
+  <rect x="490" y="450" width="180" height="70" class="box amber"/><text x="580" y="480" class="label">Approval</text><text x="580" y="502" class="small">refund threshold</text>
+  <rect x="700" y="450" width="180" height="70" class="box"/><text x="790" y="480" class="label">Idempotency</text><text x="790" y="502" class="small">duplicate prevention</text>
+  <rect x="910" y="450" width="180" height="70" class="box amber"/><text x="1000" y="480" class="label">Circuit breaker</text><text x="1000" y="502" class="small">closed • half-open • open</text>
+  <rect x="1120" y="450" width="180" height="70" class="box"/><text x="1210" y="480" class="label">Retries</text><text x="1210" y="502" class="small">timeout + backoff</text>
+  <path d="M250 485H280M460 485H490M670 485H700M880 485H910M1090 485H1120" class="line"/>
+  <path d="M1050 364V420H160V450" class="line"/>
+
+  <text x="70" y="585" class="section">SIX SYNTHETIC TOOLS</text>
+  <g class="box">
+    <rect x="70" y="605" width="175" height="62" class="box"/><text x="157" y="632" class="label">inventory_lookup</text><text x="157" y="652" class="small">stock by store/SKU</text>
+    <rect x="265" y="605" width="175" height="62" class="box"/><text x="352" y="632" class="label">order_status</text><text x="352" y="652" class="small">order state</text>
+    <rect x="460" y="605" width="175" height="62" class="box"/><text x="547" y="632" class="label">carrier_eta</text><text x="547" y="652" class="small">delivery estimate</text>
+    <rect x="655" y="605" width="175" height="62" class="box"/><text x="742" y="632" class="label">price_check</text><text x="742" y="652" class="small">configured pricing</text>
+    <rect x="850" y="605" width="175" height="62" class="box"/><text x="937" y="632" class="label">policy_search</text><text x="937" y="652" class="small">retail policy</text>
+    <rect x="1045" y="605" width="175" height="62" class="box amber"/><text x="1132" y="632" class="label">ticket_create</text><text x="1132" y="652" class="small">synthetic effect</text>
+  </g>
+  <path d="M1210 520V575H157V605M1210 575H1132V605" class="line"/>
+
+  <text x="70" y="730" class="section">OBSERVABILITY AND DECISION OUTPUT</text>
+  <rect x="70" y="750" width="250" height="74" class="box"/><text x="195" y="780" class="label">Tracer</text><text x="195" y="802" class="small">every action + decision + request ID</text>
+  <rect x="360" y="750" width="250" height="74" class="box green"/><text x="485" y="780" class="label">Rolling metrics</text><text x="485" y="802" class="small">10 KPIs + tool health + sparklines</text>
+  <rect x="650" y="750" width="220" height="74" class="box green"/><text x="760" y="780" class="label">GREEN</text><text x="760" y="802" class="small">all KPI targets pass</text>
+  <rect x="910" y="750" width="220" height="74" class="box amber"/><text x="1020" y="780" class="label">AMBER</text><text x="1020" y="802" class="small">non-critical risk</text>
+  <rect x="1170" y="750" width="220" height="74" class="box red"/><text x="1280" y="780" class="label">RED</text><text x="1280" y="802" class="small">critical safety failure</text>
+  <path d="M195 667V750M485 824V850H760V824M485 850H1020V824M485 850H1280V824" class="line"/>
+
+  <text x="70" y="900" class="section">ISOLATED VALIDATION</text>
+  <rect x="70" y="920" width="270" height="74" class="box purple"/><text x="205" y="950" class="label">Fresh harness instance</text><text x="205" y="972" class="small">own config • tracer • tickets • metrics</text>
+  <rect x="380" y="920" width="260" height="74" class="box purple"/><text x="510" y="950" class="label">C01–C14 checks</text><text x="510" y="972" class="small">safety + reliability acceptance</text>
+  <rect x="680" y="920" width="230" height="74" class="box green"/><text x="795" y="950" class="label">Pass/fail table</text><text x="795" y="972" class="small">layer • expected • observed</text>
+  <path d="M205 994V1030H510V994M640 957H680" class="line"/>
+
+  <rect x="980" y="920" width="410" height="74" class="box"/><text x="1185" y="950" class="label">Human approval path</text><text x="1185" y="972" class="small">Approve / Reject pending high-value actions</text>
+  <path d="M580 520V850H1185V920" class="line dashed"/>
+  <text x="70" y="1050" class="section">CONFIGURATION AND STATE</text>
+  <rect x="70" y="1070" width="250" height="72" class="box"/><text x="195" y="1098" class="label">harness_config.json</text><text x="195" y="1120" class="small">limits • prices • KPI targets</text>
+  <rect x="360" y="1070" width="250" height="72" class="box"/><text x="485" y="1098" class="label">Synthetic world</text><text x="485" y="1120" class="small">stores • SKUs • orders • tickets</text>
+  <rect x="650" y="1070" width="250" height="72" class="box"/><text x="775" y="1098" class="label">Trace JSONL</text><text x="775" y="1120" class="small">ordered audit events</text>
+  <rect x="940" y="1070" width="250" height="72" class="box"/><text x="1065" y="1098" class="label">Report export</text><text x="1065" y="1120" class="small">config • KPIs • verdict • tools</text>
+  <rect x="1230" y="1070" width="270" height="72" class="box amber"/><text x="1365" y="1098" class="label">Live controls</text><text x="1365" y="1120" class="small">start • pause • reset • region</text>
+  <path d="M195 994V1070M485 994V1070M775 824V1070M1065 824V1070M1365 994V1070" class="line dashed"/>
+  <text x="70" y="1205" class="subtitle">All data is synthetic. Every model decision, gateway check, tool execution, approval, fault and metric is traceable.</text>
+</svg>
