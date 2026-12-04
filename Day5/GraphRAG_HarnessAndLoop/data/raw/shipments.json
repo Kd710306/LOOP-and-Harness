@@ -1,0 +1,1197 @@
+[
+ {
+  "id": "SHP-0001",
+  "sku": "SKU-10033",
+  "supplier": "SUP-006",
+  "store": "S-1007",
+  "status": "delayed",
+  "detail": {
+   "qty": 66,
+   "eta_days": 3,
+   "delay_days": 3
+  },
+  "cause": "INC-0027",
+  "fresh": false
+ },
+ {
+  "id": "SHP-0002",
+  "sku": "SKU-10038",
+  "supplier": "SUP-007",
+  "store": "S-1005",
+  "status": "delivered",
+  "detail": {
+   "qty": 31,
+   "eta_days": 3
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0003",
+  "sku": "SKU-10041",
+  "supplier": "SUP-007",
+  "store": "S-1003",
+  "status": "delivered",
+  "detail": {
+   "qty": 319,
+   "eta_days": 5
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0004",
+  "sku": "SKU-10043",
+  "supplier": "SUP-008",
+  "store": "S-1008",
+  "status": "delayed",
+  "detail": {
+   "qty": 325,
+   "eta_days": 4,
+   "delay_days": 7
+  },
+  "cause": "INC-0029",
+  "fresh": false
+ },
+ {
+  "id": "SHP-0005",
+  "sku": "SKU-10010",
+  "supplier": "SUP-012",
+  "store": "S-1003",
+  "status": "delivered",
+  "detail": {
+   "qty": 336,
+   "eta_days": 6
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0006",
+  "sku": "SKU-10003",
+  "supplier": "SUP-011",
+  "store": "S-1009",
+  "status": "delayed",
+  "detail": {
+   "qty": 386,
+   "eta_days": 5,
+   "delay_days": 8
+  },
+  "cause": "INC-0030",
+  "fresh": false
+ },
+ {
+  "id": "SHP-0007",
+  "sku": "SKU-10049",
+  "supplier": "SUP-009",
+  "store": "S-1010",
+  "status": "in_transit",
+  "detail": {
+   "qty": 28,
+   "eta_days": 6
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0008",
+  "sku": "SKU-10052",
+  "supplier": "SUP-009",
+  "store": "S-1001",
+  "status": "delayed",
+  "detail": {
+   "qty": 369,
+   "eta_days": 6,
+   "delay_days": 5
+  },
+  "cause": "INC-0002",
+  "fresh": false
+ },
+ {
+  "id": "SHP-0009",
+  "sku": "SKU-10003",
+  "supplier": "SUP-011",
+  "store": "S-1007",
+  "status": "delivered",
+  "detail": {
+   "qty": 204,
+   "eta_days": 1
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0010",
+  "sku": "SKU-10054",
+  "supplier": "SUP-009",
+  "store": "S-1001",
+  "status": "delivered",
+  "detail": {
+   "qty": 45,
+   "eta_days": 6
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0011",
+  "sku": "SKU-10041",
+  "supplier": "SUP-007",
+  "store": "S-1005",
+  "status": "in_transit",
+  "detail": {
+   "qty": 145,
+   "eta_days": 4
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0012",
+  "sku": "SKU-10001",
+  "supplier": "SUP-001",
+  "store": "S-1009",
+  "status": "delivered",
+  "detail": {
+   "qty": 55,
+   "eta_days": 6
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0013",
+  "sku": "SKU-10058",
+  "supplier": "SUP-010",
+  "store": "S-1002",
+  "status": "in_transit",
+  "detail": {
+   "qty": 357,
+   "eta_days": 5
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0014",
+  "sku": "SKU-10048",
+  "supplier": "SUP-008",
+  "store": "S-1004",
+  "status": "delayed",
+  "detail": {
+   "qty": 149,
+   "eta_days": 1,
+   "delay_days": 6
+  },
+  "cause": "INC-0007",
+  "fresh": false
+ },
+ {
+  "id": "SHP-0015",
+  "sku": "SKU-10015",
+  "supplier": "SUP-003",
+  "store": "S-1008",
+  "status": "delayed",
+  "detail": {
+   "qty": 255,
+   "eta_days": 4,
+   "delay_days": 8
+  },
+  "cause": "INC-0014",
+  "fresh": false
+ },
+ {
+  "id": "SHP-0016",
+  "sku": "SKU-10059",
+  "supplier": "SUP-010",
+  "store": "S-1004",
+  "status": "in_transit",
+  "detail": {
+   "qty": 43,
+   "eta_days": 5
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0017",
+  "sku": "SKU-10005",
+  "supplier": "SUP-001",
+  "store": "S-1005",
+  "status": "in_transit",
+  "detail": {
+   "qty": 189,
+   "eta_days": 3
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0018",
+  "sku": "SKU-10040",
+  "supplier": "SUP-007",
+  "store": "S-1001",
+  "status": "in_transit",
+  "detail": {
+   "qty": 26,
+   "eta_days": 4
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0019",
+  "sku": "SKU-10032",
+  "supplier": "SUP-006",
+  "store": "S-1004",
+  "status": "delivered",
+  "detail": {
+   "qty": 364,
+   "eta_days": 1
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0020",
+  "sku": "SKU-10044",
+  "supplier": "SUP-008",
+  "store": "S-1005",
+  "status": "delivered",
+  "detail": {
+   "qty": 382,
+   "eta_days": 5
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0021",
+  "sku": "SKU-10030",
+  "supplier": "SUP-005",
+  "store": "S-1004",
+  "status": "delivered",
+  "detail": {
+   "qty": 80,
+   "eta_days": 5
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0022",
+  "sku": "SKU-10020",
+  "supplier": "SUP-004",
+  "store": "S-1002",
+  "status": "delayed",
+  "detail": {
+   "qty": 262,
+   "eta_days": 1,
+   "delay_days": 6
+  },
+  "cause": "INC-0012",
+  "fresh": false
+ },
+ {
+  "id": "SHP-0023",
+  "sku": "SKU-10053",
+  "supplier": "SUP-009",
+  "store": "S-1007",
+  "status": "in_transit",
+  "detail": {
+   "qty": 250,
+   "eta_days": 3
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0024",
+  "sku": "SKU-10014",
+  "supplier": "SUP-003",
+  "store": "S-1009",
+  "status": "delayed",
+  "detail": {
+   "qty": 127,
+   "eta_days": 1,
+   "delay_days": 3
+  },
+  "cause": "INC-0014",
+  "fresh": false
+ },
+ {
+  "id": "SHP-0025",
+  "sku": "SKU-10017",
+  "supplier": "SUP-003",
+  "store": "S-1006",
+  "status": "delayed",
+  "detail": {
+   "qty": 87,
+   "eta_days": 5,
+   "delay_days": 6
+  },
+  "cause": "INC-0014",
+  "fresh": false
+ },
+ {
+  "id": "SHP-0026",
+  "sku": "SKU-10015",
+  "supplier": "SUP-003",
+  "store": "S-1001",
+  "status": "delivered",
+  "detail": {
+   "qty": 268,
+   "eta_days": 4
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0027",
+  "sku": "SKU-10011",
+  "supplier": "SUP-012",
+  "store": "S-1008",
+  "status": "delivered",
+  "detail": {
+   "qty": 271,
+   "eta_days": 6
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0028",
+  "sku": "SKU-10026",
+  "supplier": "SUP-005",
+  "store": "S-1006",
+  "status": "delivered",
+  "detail": {
+   "qty": 92,
+   "eta_days": 4
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0029",
+  "sku": "SKU-10025",
+  "supplier": "SUP-005",
+  "store": "S-1006",
+  "status": "delivered",
+  "detail": {
+   "qty": 189,
+   "eta_days": 1
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0030",
+  "sku": "SKU-10049",
+  "supplier": "SUP-009",
+  "store": "S-1004",
+  "status": "delivered",
+  "detail": {
+   "qty": 223,
+   "eta_days": 1
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0031",
+  "sku": "SKU-10046",
+  "supplier": "SUP-008",
+  "store": "S-1005",
+  "status": "delivered",
+  "detail": {
+   "qty": 398,
+   "eta_days": 3
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0032",
+  "sku": "SKU-10024",
+  "supplier": "SUP-004",
+  "store": "S-1002",
+  "status": "delivered",
+  "detail": {
+   "qty": 219,
+   "eta_days": 5
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0033",
+  "sku": "SKU-10024",
+  "supplier": "SUP-004",
+  "store": "S-1001",
+  "status": "delayed",
+  "detail": {
+   "qty": 160,
+   "eta_days": 1,
+   "delay_days": 6
+  },
+  "cause": "INC-0001",
+  "fresh": false
+ },
+ {
+  "id": "SHP-0034",
+  "sku": "SKU-10054",
+  "supplier": "SUP-009",
+  "store": "S-1004",
+  "status": "in_transit",
+  "detail": {
+   "qty": 345,
+   "eta_days": 2
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0035",
+  "sku": "SKU-10018",
+  "supplier": "SUP-003",
+  "store": "S-1006",
+  "status": "delivered",
+  "detail": {
+   "qty": 181,
+   "eta_days": 2
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0036",
+  "sku": "SKU-10051",
+  "supplier": "SUP-009",
+  "store": "S-1002",
+  "status": "delayed",
+  "detail": {
+   "qty": 34,
+   "eta_days": 6,
+   "delay_days": 8
+  },
+  "cause": "INC-0006",
+  "fresh": false
+ },
+ {
+  "id": "SHP-0037",
+  "sku": "SKU-10004",
+  "supplier": "SUP-011",
+  "store": "S-1008",
+  "status": "delayed",
+  "detail": {
+   "qty": 230,
+   "eta_days": 4,
+   "delay_days": 4
+  },
+  "cause": "INC-0030",
+  "fresh": false
+ },
+ {
+  "id": "SHP-0038",
+  "sku": "SKU-10004",
+  "supplier": "SUP-011",
+  "store": "S-1007",
+  "status": "delayed",
+  "detail": {
+   "qty": 301,
+   "eta_days": 2,
+   "delay_days": 4
+  },
+  "cause": "INC-0030",
+  "fresh": false
+ },
+ {
+  "id": "SHP-0039",
+  "sku": "SKU-10022",
+  "supplier": "SUP-004",
+  "store": "S-1005",
+  "status": "delivered",
+  "detail": {
+   "qty": 150,
+   "eta_days": 6
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0040",
+  "sku": "SKU-10026",
+  "supplier": "SUP-005",
+  "store": "S-1009",
+  "status": "in_transit",
+  "detail": {
+   "qty": 174,
+   "eta_days": 4
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0041",
+  "sku": "SKU-10043",
+  "supplier": "SUP-008",
+  "store": "S-1003",
+  "status": "delivered",
+  "detail": {
+   "qty": 105,
+   "eta_days": 6
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0042",
+  "sku": "SKU-10005",
+  "supplier": "SUP-001",
+  "store": "S-1004",
+  "status": "delivered",
+  "detail": {
+   "qty": 274,
+   "eta_days": 5
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0043",
+  "sku": "SKU-10029",
+  "supplier": "SUP-005",
+  "store": "S-1004",
+  "status": "delayed",
+  "detail": {
+   "qty": 250,
+   "eta_days": 4,
+   "delay_days": 4
+  },
+  "cause": "INC-0020",
+  "fresh": false
+ },
+ {
+  "id": "SHP-0044",
+  "sku": "SKU-10016",
+  "supplier": "SUP-003",
+  "store": "S-1002",
+  "status": "delivered",
+  "detail": {
+   "qty": 195,
+   "eta_days": 5
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0045",
+  "sku": "SKU-10021",
+  "supplier": "SUP-004",
+  "store": "S-1004",
+  "status": "delivered",
+  "detail": {
+   "qty": 152,
+   "eta_days": 5
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0046",
+  "sku": "SKU-10057",
+  "supplier": "SUP-010",
+  "store": "S-1007",
+  "status": "delivered",
+  "detail": {
+   "qty": 231,
+   "eta_days": 4
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0047",
+  "sku": "SKU-10048",
+  "supplier": "SUP-008",
+  "store": "S-1006",
+  "status": "in_transit",
+  "detail": {
+   "qty": 212,
+   "eta_days": 3
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0048",
+  "sku": "SKU-10049",
+  "supplier": "SUP-009",
+  "store": "S-1006",
+  "status": "delivered",
+  "detail": {
+   "qty": 162,
+   "eta_days": 5
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0049",
+  "sku": "SKU-10009",
+  "supplier": "SUP-002",
+  "store": "S-1004",
+  "status": "in_transit",
+  "detail": {
+   "qty": 290,
+   "eta_days": 6
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0050",
+  "sku": "SKU-10006",
+  "supplier": "SUP-001",
+  "store": "S-1007",
+  "status": "delivered",
+  "detail": {
+   "qty": 147,
+   "eta_days": 4
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0051",
+  "sku": "SKU-10042",
+  "supplier": "SUP-007",
+  "store": "S-1003",
+  "status": "delivered",
+  "detail": {
+   "qty": 179,
+   "eta_days": 1
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0052",
+  "sku": "SKU-10003",
+  "supplier": "SUP-011",
+  "store": "S-1008",
+  "status": "delivered",
+  "detail": {
+   "qty": 262,
+   "eta_days": 5
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0053",
+  "sku": "SKU-10001",
+  "supplier": "SUP-001",
+  "store": "S-1008",
+  "status": "delivered",
+  "detail": {
+   "qty": 290,
+   "eta_days": 4
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0054",
+  "sku": "SKU-10016",
+  "supplier": "SUP-003",
+  "store": "S-1008",
+  "status": "delayed",
+  "detail": {
+   "qty": 134,
+   "eta_days": 2,
+   "delay_days": 4
+  },
+  "cause": "INC-0014",
+  "fresh": false
+ },
+ {
+  "id": "SHP-0055",
+  "sku": "SKU-10006",
+  "supplier": "SUP-001",
+  "store": "S-1003",
+  "status": "in_transit",
+  "detail": {
+   "qty": 40,
+   "eta_days": 1
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0056",
+  "sku": "SKU-10015",
+  "supplier": "SUP-003",
+  "store": "S-1005",
+  "status": "in_transit",
+  "detail": {
+   "qty": 39,
+   "eta_days": 6
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0057",
+  "sku": "SKU-10009",
+  "supplier": "SUP-002",
+  "store": "S-1007",
+  "status": "in_transit",
+  "detail": {
+   "qty": 290,
+   "eta_days": 6
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0058",
+  "sku": "SKU-10045",
+  "supplier": "SUP-008",
+  "store": "S-1010",
+  "status": "delayed",
+  "detail": {
+   "qty": 70,
+   "eta_days": 1,
+   "delay_days": 6
+  },
+  "cause": "INC-0029",
+  "fresh": false
+ },
+ {
+  "id": "SHP-0059",
+  "sku": "SKU-10013",
+  "supplier": "SUP-003",
+  "store": "S-1001",
+  "status": "delivered",
+  "detail": {
+   "qty": 134,
+   "eta_days": 5
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0060",
+  "sku": "SKU-10001",
+  "supplier": "SUP-001",
+  "store": "S-1006",
+  "status": "in_transit",
+  "detail": {
+   "qty": 255,
+   "eta_days": 3
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0061",
+  "sku": "SKU-10042",
+  "supplier": "SUP-007",
+  "store": "S-1001",
+  "status": "delayed",
+  "detail": {
+   "qty": 144,
+   "eta_days": 4,
+   "delay_days": 5
+  },
+  "cause": "INC-0009",
+  "fresh": false
+ },
+ {
+  "id": "SHP-0062",
+  "sku": "SKU-10027",
+  "supplier": "SUP-005",
+  "store": "S-1008",
+  "status": "delayed",
+  "detail": {
+   "qty": 177,
+   "eta_days": 1,
+   "delay_days": 2
+  },
+  "cause": "INC-0004",
+  "fresh": false
+ },
+ {
+  "id": "SHP-0063",
+  "sku": "SKU-10057",
+  "supplier": "SUP-010",
+  "store": "S-1005",
+  "status": "in_transit",
+  "detail": {
+   "qty": 235,
+   "eta_days": 1
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0064",
+  "sku": "SKU-10015",
+  "supplier": "SUP-003",
+  "store": "S-1008",
+  "status": "in_transit",
+  "detail": {
+   "qty": 209,
+   "eta_days": 2
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0065",
+  "sku": "SKU-10003",
+  "supplier": "SUP-011",
+  "store": "S-1006",
+  "status": "in_transit",
+  "detail": {
+   "qty": 387,
+   "eta_days": 4
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0066",
+  "sku": "SKU-10044",
+  "supplier": "SUP-008",
+  "store": "S-1009",
+  "status": "delivered",
+  "detail": {
+   "qty": 23,
+   "eta_days": 3
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0067",
+  "sku": "SKU-10005",
+  "supplier": "SUP-001",
+  "store": "S-1004",
+  "status": "delivered",
+  "detail": {
+   "qty": 122,
+   "eta_days": 3
+  },
+  "cause": null,
+  "fresh": false
+ },
+ {
+  "id": "SHP-0068",
+  "sku": "SKU-10015",
+  "supplier": "SUP-003",
+  "store": "S-1002",
+  "status": "delivered",
+  "detail": {
+   "qty": 155,
+   "eta_days": 3
+  },
+  "cause": null,
+  "fresh": true
+ },
+ {
+  "id": "SHP-0069",
+  "sku": "SKU-10040",
+  "supplier": "SUP-007",
+  "store": "S-1008",
+  "status": "delivered",
+  "detail": {
+   "qty": 115,
+   "eta_days": 2
+  },
+  "cause": null,
+  "fresh": true
+ },
+ {
+  "id": "SHP-0070",
+  "sku": "SKU-10027",
+  "supplier": "SUP-005",
+  "store": "S-1001",
+  "status": "delayed",
+  "detail": {
+   "qty": 48,
+   "eta_days": 5,
+   "delay_days": 4
+  },
+  "cause": "INC-0017",
+  "fresh": true
+ },
+ {
+  "id": "SHP-0071",
+  "sku": "SKU-10014",
+  "supplier": "SUP-003",
+  "store": "S-1007",
+  "status": "delivered",
+  "detail": {
+   "qty": 325,
+   "eta_days": 2
+  },
+  "cause": null,
+  "fresh": true
+ },
+ {
+  "id": "SHP-0072",
+  "sku": "SKU-10004",
+  "supplier": "SUP-011",
+  "store": "S-1002",
+  "status": "delayed",
+  "detail": {
+   "qty": 114,
+   "eta_days": 4,
+   "delay_days": 9
+  },
+  "cause": "INC-0030",
+  "fresh": true
+ },
+ {
+  "id": "SHP-0073",
+  "sku": "SKU-10006",
+  "supplier": "SUP-001",
+  "store": "S-1001",
+  "status": "delayed",
+  "detail": {
+   "qty": 188,
+   "eta_days": 2,
+   "delay_days": 4
+  },
+  "cause": "INC-0026",
+  "fresh": true
+ },
+ {
+  "id": "SHP-0074",
+  "sku": "SKU-10020",
+  "supplier": "SUP-004",
+  "store": "S-1006",
+  "status": "in_transit",
+  "detail": {
+   "qty": 213,
+   "eta_days": 3
+  },
+  "cause": null,
+  "fresh": true
+ },
+ {
+  "id": "SHP-0075",
+  "sku": "SKU-10029",
+  "supplier": "SUP-005",
+  "store": "S-1005",
+  "status": "delivered",
+  "detail": {
+   "qty": 21,
+   "eta_days": 1
+  },
+  "cause": null,
+  "fresh": true
+ },
+ {
+  "id": "SHP-0076",
+  "sku": "SKU-10006",
+  "supplier": "SUP-001",
+  "store": "S-1004",
+  "status": "delivered",
+  "detail": {
+   "qty": 83,
+   "eta_days": 5
+  },
+  "cause": null,
+  "fresh": true
+ },
+ {
+  "id": "SHP-0077",
+  "sku": "SKU-10025",
+  "supplier": "SUP-005",
+  "store": "S-1002",
+  "status": "delivered",
+  "detail": {
+   "qty": 178,
+   "eta_days": 4
+  },
+  "cause": null,
+  "fresh": true
+ },
+ {
+  "id": "SHP-0078",
+  "sku": "SKU-10004",
+  "supplier": "SUP-011",
+  "store": "S-1006",
+  "status": "delayed",
+  "detail": {
+   "qty": 120,
+   "eta_days": 3,
+   "delay_days": 9
+  },
+  "cause": "INC-0030",
+  "fresh": true
+ },
+ {
+  "id": "SHP-0079",
+  "sku": "SKU-10024",
+  "supplier": "SUP-004",
+  "store": "S-1007",
+  "status": "delayed",
+  "detail": {
+   "qty": 262,
+   "eta_days": 1,
+   "delay_days": 8
+  },
+  "cause": "INC-0001",
+  "fresh": true
+ },
+ {
+  "id": "SHP-0080",
+  "sku": "SKU-10003",
+  "supplier": "SUP-011",
+  "store": "S-1001",
+  "status": "delivered",
+  "detail": {
+   "qty": 257,
+   "eta_days": 1
+  },
+  "cause": null,
+  "fresh": true
+ },
+ {
+  "id": "SHP-0081",
+  "sku": "SKU-10017",
+  "supplier": "SUP-003",
+  "store": "S-1006",
+  "status": "delivered",
+  "detail": {
+   "qty": 52,
+   "eta_days": 5
+  },
+  "cause": null,
+  "fresh": true
+ },
+ {
+  "id": "SHP-0082",
+  "sku": "SKU-10024",
+  "supplier": "SUP-004",
+  "store": "S-1005",
+  "status": "delivered",
+  "detail": {
+   "qty": 335,
+   "eta_days": 1
+  },
+  "cause": null,
+  "fresh": true
+ },
+ {
+  "id": "SHP-0083",
+  "sku": "SKU-10048",
+  "supplier": "SUP-008",
+  "store": "S-1010",
+  "status": "delayed",
+  "detail": {
+   "qty": 182,
+   "eta_days": 3,
+   "delay_days": 6
+  },
+  "cause": "INC-0007",
+  "fresh": true
+ },
+ {
+  "id": "SHP-0084",
+  "sku": "SKU-10059",
+  "supplier": "SUP-010",
+  "store": "S-1004",
+  "status": "in_transit",
+  "detail": {
+   "qty": 53,
+   "eta_days": 1
+  },
+  "cause": null,
+  "fresh": true
+ },
+ {
+  "id": "SHP-0085",
+  "sku": "SKU-10007",
+  "supplier": "SUP-012",
+  "store": "S-1005",
+  "status": "delivered",
+  "detail": {
+   "qty": 258,
+   "eta_days": 4
+  },
+  "cause": null,
+  "fresh": true
+ },
+ {
+  "id": "SHP-0086",
+  "sku": "SKU-10059",
+  "supplier": "SUP-010",
+  "store": "S-1008",
+  "status": "delivered",
+  "detail": {
+   "qty": 272,
+   "eta_days": 2
+  },
+  "cause": null,
+  "fresh": true
+ },
+ {
+  "id": "SHP-0087",
+  "sku": "SKU-10012",
+  "supplier": "SUP-012",
+  "store": "S-1003",
+  "status": "delivered",
+  "detail": {
+   "qty": 398,
+   "eta_days": 3
+  },
+  "cause": null,
+  "fresh": true
+ },
+ {
+  "id": "SHP-0088",
+  "sku": "SKU-10039",
+  "supplier": "SUP-007",
+  "store": "S-1006",
+  "status": "delivered",
+  "detail": {
+   "qty": 183,
+   "eta_days": 4
+  },
+  "cause": null,
+  "fresh": true
+ },
+ {
+  "id": "SHP-0089",
+  "sku": "SKU-10051",
+  "supplier": "SUP-009",
+  "store": "S-1003",
+  "status": "delayed",
+  "detail": {
+   "qty": 60,
+   "eta_days": 5,
+   "delay_days": 5
+  },
+  "cause": "INC-0025",
+  "fresh": true
+ },
+ {
+  "id": "SHP-0090",
+  "sku": "SKU-10016",
+  "supplier": "SUP-003",
+  "store": "S-1008",
+  "status": "delivered",
+  "detail": {
+   "qty": 352,
+   "eta_days": 1
+  },
+  "cause": null,
+  "fresh": true
+ }
+]

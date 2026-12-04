@@ -1,0 +1,61 @@
+sku,name,category,price,supplier
+SKU-10001,Marketside Whole Milk 1 gal,Dairy,12.11,SUP-001
+SKU-10002,Marketside Large Grade A Eggs,Dairy,19.14,SUP-001
+SKU-10003,Better Homes Salted Butter,Dairy,23.65,SUP-011
+SKU-10004,Better Homes Greek Yogurt,Dairy,11.81,SUP-011
+SKU-10005,Mainstays Cheddar Cheese,Dairy,21.42,SUP-001
+SKU-10006,Mainstays Heavy Whipping Cream,Dairy,17.87,SUP-001
+SKU-10007,Better Homes Bananas 3 lb,Produce,22.29,SUP-012
+SKU-10008,Parent's Choice Gala Apples 3 lb,Produce,4.86,SUP-002
+SKU-10009,Sam's Choice Baby Carrots,Produce,23.08,SUP-002
+SKU-10010,Equate Russet Potatoes 5 lb,Produce,13.52,SUP-012
+SKU-10011,Marketside Romaine Hearts,Produce,11.19,SUP-012
+SKU-10012,Onn Avocados 4 ct,Produce,18.03,SUP-012
+SKU-10013,Better Homes White Sandwich Bread,Bakery,25.44,SUP-003
+SKU-10014,Parent's Choice Everything Bagels,Bakery,21.37,SUP-003
+SKU-10015,Marketside Blueberry Muffins,Bakery,22.34,SUP-003
+SKU-10016,Parent's Choice Flour Tortillas,Bakery,9.61,SUP-003
+SKU-10017,Sam's Choice Butter Croissants,Bakery,2.14,SUP-003
+SKU-10018,Better Homes Chocolate Chip Cookies,Bakery,6.29,SUP-003
+SKU-10019,Marketside Pepperoni Pizza,Frozen,3.18,SUP-004
+SKU-10020,Parent's Choice Mixed Vegetables,Frozen,22.54,SUP-004
+SKU-10021,Sam's Choice Vanilla Ice Cream,Frozen,27.63,SUP-004
+SKU-10022,Better Homes Chicken Nuggets,Frozen,6.24,SUP-004
+SKU-10023,Sam's Choice Waffle Fries,Frozen,26.68,SUP-004
+SKU-10024,Sam's Choice Buttermilk Waffles,Frozen,21.63,SUP-004
+SKU-10025,Onn Paper Towels 6 rolls,Household,28.8,SUP-005
+SKU-10026,Equate Laundry Detergent,Household,6.52,SUP-005
+SKU-10027,Mainstays Kitchen Trash Bags,Household,1.84,SUP-005
+SKU-10028,Equate Dish Soap,Household,9.54,SUP-005
+SKU-10029,Equate All Purpose Cleaner,Household,16.74,SUP-005
+SKU-10030,Onn Bath Tissue 12 rolls,Household,21.18,SUP-005
+SKU-10031,Great Value 55 in 4K TV,Electronics,234.03,SUP-006
+SKU-10032,Sam's Choice Wireless Headphones,Electronics,104.64,SUP-006
+SKU-10033,Marketside Bluetooth Speaker,Electronics,165.46,SUP-006
+SKU-10034,Great Value 10 in Tablet,Electronics,18.91,SUP-006
+SKU-10035,Mainstays Streaming Media Player,Electronics,43.46,SUP-006
+SKU-10036,Onn Gaming Keyboard,Electronics,27.97,SUP-006
+SKU-10037,Equate Building Blocks Set,Toys,28.55,SUP-007
+SKU-10038,Great Value Remote Control Car,Toys,26.42,SUP-007
+SKU-10039,Sam's Choice Fashion Doll,Toys,19.58,SUP-007
+SKU-10040,Onn Foam Dart Blaster,Toys,15.01,SUP-007
+SKU-10041,Marketside Family Board Game,Toys,29.8,SUP-007
+SKU-10042,Better Homes Plush Bear,Toys,15.29,SUP-007
+SKU-10043,Marketside Adult Dog Food 20 lb,Pet,4.41,SUP-008
+SKU-10044,Onn Indoor Cat Food 12 lb,Pet,15.14,SUP-008
+SKU-10045,Equate Clumping Cat Litter,Pet,7.35,SUP-008
+SKU-10046,Onn Chicken Dog Treats,Pet,21.17,SUP-008
+SKU-10047,Great Value Pet Training Pads,Pet,29.39,SUP-008
+SKU-10048,Marketside Braided Rope Toy,Pet,16.27,SUP-008
+SKU-10049,Equate Pain Relief Tablets,Health,23.5,SUP-009
+SKU-10050,Onn Daily Multivitamins,Health,18.98,SUP-009
+SKU-10051,Mainstays Digital Thermometer,Health,24.82,SUP-009
+SKU-10052,Mainstays Adhesive Bandages,Health,16.25,SUP-009
+SKU-10053,Onn Allergy Relief Tablets,Health,29.7,SUP-009
+SKU-10054,Parent's Choice First Aid Kit,Health,8.89,SUP-009
+SKU-10055,Onn Cola 12 pack,Beverages,24.54,SUP-010
+SKU-10056,Onn Spring Water 24 pack,Beverages,3.8,SUP-010
+SKU-10057,Marketside Orange Juice 64 oz,Beverages,14.9,SUP-010
+SKU-10058,Onn Ground Coffee 12 oz,Beverages,15.26,SUP-010
+SKU-10059,Great Value Lemon Iced Tea,Beverages,27.41,SUP-010
+SKU-10060,Onn Apple Juice 64 oz,Beverages,25.29,SUP-010

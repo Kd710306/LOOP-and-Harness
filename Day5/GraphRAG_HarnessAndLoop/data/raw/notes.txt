@@ -1,0 +1,10 @@
+NOTE-0001 | S-1001 | Operations note for Store 1001 Bentonville AR: verify shelf counts before the evening pickup window.
+NOTE-0002 | S-1002 | Operations note for Store 1002 Rogers AR: verify shelf counts before the evening pickup window.
+NOTE-0003 | S-1003 | Operations note for Store 1003 Tulsa OK: verify shelf counts before the evening pickup window.
+NOTE-0004 | S-1004 | Operations note for Store 1004 Dallas TX: verify shelf counts before the evening pickup window.
+NOTE-0005 | S-1005 | Operations note for Store 1005 Austin TX: verify shelf counts before the evening pickup window.
+NOTE-0006 | S-1006 | Operations note for Store 1006 Houston TX: verify shelf counts before the evening pickup window.
+NOTE-0007 | S-1007 | Operations note for Store 1007 Memphis TN: verify shelf counts before the evening pickup window.
+NOTE-0008 | S-1008 | Operations note for Store 1008 Nashville TN: verify shelf counts before the evening pickup window.
+NOTE-0009 | S-1009 | Operations note for Store 1009 Atlanta GA: verify shelf counts before the evening pickup window.
+NOTE-0010 | S-1010 | Operations note for Store 1010 Orlando FL: verify shelf counts before the evening pickup window.

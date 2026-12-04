@@ -1,0 +1,33 @@
+{
+  "dataset_scale": 1,
+  "chunk_strategy": "recursive",
+  "chunk_size": 400,
+  "chunk_overlap": 60,
+  "embedder": "lsa",
+  "embed_dim": 96,
+  "top_k": 6,
+  "hops": 2,
+  "max_context": 8,
+  "alpha_vector": 0.6,
+  "use_graph": true,
+  "use_tools": true,
+  "use_rerank": true,
+  "use_verify": true,
+  "guard_input": true,
+  "guard_output": true,
+  "guard_docs": true,
+  "max_loops": 2,
+  "max_steps": 24,
+  "stuck_detection": true,
+  "tool_retries": 1,
+  "guard_tools": true,
+  "kill_switch": "off",
+  "poison_kb": false,
+  "faults": {
+    "vector_outage": false,
+    "graph_outage": false,
+    "stale_data": false,
+    "tool_timeout": false,
+    "embed_drift": false
+  }
+}

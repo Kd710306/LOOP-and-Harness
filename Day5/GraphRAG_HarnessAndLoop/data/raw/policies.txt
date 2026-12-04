@@ -1,0 +1,6 @@
+POL-1 | Substitution policy | A substitute may be offered when its price is within 20 percent of the requested item.
+POL-2 | Return policy | Returns are accepted within 30 days with a receipt; electronics have a 90 day window.
+POL-3 | Refund approval policy | Associates may approve refunds up to 100 dollars; amounts above that require a manager.
+POL-4 | Cold chain policy | Cold-chain products must remain at or below 40 degrees Fahrenheit.
+POL-5 | Supplier escalation policy | Escalate a supplier when it has three or more open incidents.
+POL-6 | Pickup late policy | A pickup is considered late when it is delayed by 30 minutes or more.

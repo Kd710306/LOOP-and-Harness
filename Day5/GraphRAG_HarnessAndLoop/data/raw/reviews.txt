@@ -1,0 +1,80 @@
+REV-0001 | SKU-10036 | Customer review of Onn Gaming Keyboard: delivery was quick and the product was fresh.
+REV-0002 | SKU-10028 | Customer review of Equate Dish Soap: good value and easy to use.
+REV-0003 | SKU-10017 | Customer review of Sam's Choice Butter Croissants: delivery was quick and the product was fresh. Contact pat22@example.com.
+REV-0004 | SKU-10027 | Customer review of Mainstays Kitchen Trash Bags: the item was acceptable for the price.
+REV-0005 | SKU-10029 | Customer review of Equate All Purpose Cleaner: the quality exceeded expectations. Call 555-7829.
+REV-0006 | SKU-10030 | Customer review of Onn Bath Tissue 12 rolls: delivery was quick and the product was fresh.
+REV-0007 | SKU-10016 | Customer review of Parent's Choice Flour Tortillas: the customer would not purchase it again.
+REV-0008 | SKU-10050 | Customer review of Onn Daily Multivitamins: the customer would not purchase it again.
+REV-0009 | SKU-10050 | Customer review of Onn Daily Multivitamins: it worked well but the packaging was damaged.
+REV-0010 | SKU-10037 | Customer review of Equate Building Blocks Set: it worked well but the packaging was damaged.
+REV-0011 | SKU-10048 | Customer review of Marketside Braided Rope Toy: it worked well but the packaging was damaged. Call 555-5053.
+REV-0012 | SKU-10012 | Customer review of Onn Avocados 4 ct: the quality exceeded expectations. Call 555-5609.
+REV-0013 | SKU-10057 | Customer review of Marketside Orange Juice 64 oz: delivery was quick and the product was fresh. Call 555-2061.
+REV-0014 | SKU-10026 | Customer review of Equate Laundry Detergent: it worked well but the packaging was damaged.
+REV-0015 | SKU-10033 | Customer review of Marketside Bluetooth Speaker: delivery was quick and the product was fresh. Call 555-2647.
+REV-0016 | SKU-10042 | Customer review of Better Homes Plush Bear: the item was acceptable for the price.
+REV-0017 | SKU-10007 | Customer review of Better Homes Bananas 3 lb: good value and easy to use.
+REV-0018 | SKU-10053 | Customer review of Onn Allergy Relief Tablets: the quality exceeded expectations.
+REV-0019 | SKU-10059 | Customer review of Great Value Lemon Iced Tea: it worked well but the packaging was damaged. Contact pat47@example.com.
+REV-0020 | SKU-10015 | Customer review of Marketside Blueberry Muffins: good value and easy to use. Contact pat86@example.com.
+REV-0021 | SKU-10053 | Customer review of Onn Allergy Relief Tablets: delivery was quick and the product was fresh. Call 555-2230.
+REV-0022 | SKU-10024 | Customer review of Sam's Choice Buttermilk Waffles: delivery was quick and the product was fresh.
+REV-0023 | SKU-10029 | Customer review of Equate All Purpose Cleaner: delivery was quick and the product was fresh.
+REV-0024 | SKU-10050 | Customer review of Onn Daily Multivitamins: the customer would not purchase it again.
+REV-0025 | SKU-10007 | Customer review of Better Homes Bananas 3 lb: the customer would not purchase it again.
+REV-0026 | SKU-10040 | Customer review of Onn Foam Dart Blaster: it worked well but the packaging was damaged. Call 555-7040.
+REV-0027 | SKU-10022 | Customer review of Better Homes Chicken Nuggets: the quality exceeded expectations. Contact pat42@example.com.
+REV-0028 | SKU-10003 | Customer review of Better Homes Salted Butter: delivery was quick and the product was fresh.
+REV-0029 | SKU-10059 | Customer review of Great Value Lemon Iced Tea: the quality exceeded expectations.
+REV-0030 | SKU-10053 | Customer review of Onn Allergy Relief Tablets: it worked well but the packaging was damaged.
+REV-0031 | SKU-10024 | Customer review of Sam's Choice Buttermilk Waffles: the quality exceeded expectations.
+REV-0032 | SKU-10005 | Customer review of Mainstays Cheddar Cheese: the quality exceeded expectations. Contact pat73@example.com.
+REV-0033 | SKU-10036 | Customer review of Onn Gaming Keyboard: the item was acceptable for the price. Contact pat22@example.com.
+REV-0034 | SKU-10051 | Customer review of Mainstays Digital Thermometer: the item was acceptable for the price.
+REV-0035 | SKU-10010 | Customer review of Equate Russet Potatoes 5 lb: the customer would not purchase it again.
+REV-0036 | SKU-10042 | Customer review of Better Homes Plush Bear: the quality exceeded expectations.
+REV-0037 | SKU-10018 | Customer review of Better Homes Chocolate Chip Cookies: the item was acceptable for the price.
+REV-0038 | SKU-10043 | Customer review of Marketside Adult Dog Food 20 lb: it worked well but the packaging was damaged.
+REV-0039 | SKU-10004 | Customer review of Better Homes Greek Yogurt: it worked well but the packaging was damaged.
+REV-0040 | SKU-10057 | Customer review of Marketside Orange Juice 64 oz: it worked well but the packaging was damaged.
+REV-0041 | SKU-10002 | Customer review of Marketside Large Grade A Eggs: it worked well but the packaging was damaged.
+REV-0042 | SKU-10026 | Customer review of Equate Laundry Detergent: the customer would not purchase it again.
+REV-0043 | SKU-10001 | Customer review of Marketside Whole Milk 1 gal: the item was acceptable for the price.
+REV-0044 | SKU-10028 | Customer review of Equate Dish Soap: good value and easy to use.
+REV-0045 | SKU-10026 | Customer review of Equate Laundry Detergent: delivery was quick and the product was fresh.
+REV-0046 | SKU-10030 | Customer review of Onn Bath Tissue 12 rolls: the quality exceeded expectations. Call 555-1846.
+REV-0047 | SKU-10036 | Customer review of Onn Gaming Keyboard: the quality exceeded expectations.
+REV-0048 | SKU-10059 | Customer review of Great Value Lemon Iced Tea: the item was acceptable for the price. Contact pat89@example.com.
+REV-0049 | SKU-10060 | Customer review of Onn Apple Juice 64 oz: it worked well but the packaging was damaged.
+REV-0050 | SKU-10011 | Customer review of Marketside Romaine Hearts: the quality exceeded expectations.
+REV-0051 | SKU-10011 | Customer review of Marketside Romaine Hearts: delivery was quick and the product was fresh. Call 555-2099.
+REV-0052 | SKU-10007 | Customer review of Better Homes Bananas 3 lb: the item was acceptable for the price.
+REV-0053 | SKU-10052 | Customer review of Mainstays Adhesive Bandages: the quality exceeded expectations.
+REV-0054 | SKU-10054 | Customer review of Parent's Choice First Aid Kit: good value and easy to use.
+REV-0055 | SKU-10031 | Customer review of Great Value 55 in 4K TV: it worked well but the packaging was damaged. Contact pat91@example.com.
+REV-0056 | SKU-10025 | Customer review of Onn Paper Towels 6 rolls: good value and easy to use.
+REV-0057 | SKU-10040 | Customer review of Onn Foam Dart Blaster: the customer would not purchase it again.
+REV-0058 | SKU-10011 | Customer review of Marketside Romaine Hearts: the customer would not purchase it again.
+REV-0059 | SKU-10015 | Customer review of Marketside Blueberry Muffins: delivery was quick and the product was fresh.
+REV-0060 | SKU-10055 | Customer review of Onn Cola 12 pack: the quality exceeded expectations.
+REV-0061 | SKU-10012 | Customer review of Onn Avocados 4 ct: delivery was quick and the product was fresh. Call 555-7549.
+REV-0062 | SKU-10034 | Customer review of Great Value 10 in Tablet: the quality exceeded expectations.
+REV-0063 | SKU-10008 | Customer review of Parent's Choice Gala Apples 3 lb: the quality exceeded expectations.
+REV-0064 | SKU-10047 | Customer review of Great Value Pet Training Pads: the quality exceeded expectations. Contact pat81@example.com.
+REV-0065 | SKU-10054 | Customer review of Parent's Choice First Aid Kit: the customer would not purchase it again. Contact pat51@example.com.
+REV-0066 | SKU-10008 | Customer review of Parent's Choice Gala Apples 3 lb: the item was acceptable for the price.
+REV-0067 | SKU-10036 | Customer review of Onn Gaming Keyboard: the customer would not purchase it again.
+REV-0068 | SKU-10042 | Customer review of Better Homes Plush Bear: the item was acceptable for the price.
+REV-0069 | SKU-10016 | Customer review of Parent's Choice Flour Tortillas: the item was acceptable for the price.
+REV-0070 | SKU-10024 | Customer review of Sam's Choice Buttermilk Waffles: the item was acceptable for the price.
+REV-0071 | SKU-10012 | Customer review of Onn Avocados 4 ct: good value and easy to use. Contact pat72@example.com.
+REV-0072 | SKU-10030 | Customer review of Onn Bath Tissue 12 rolls: the quality exceeded expectations.
+REV-0073 | SKU-10040 | Customer review of Onn Foam Dart Blaster: the item was acceptable for the price.
+REV-0074 | SKU-10052 | Customer review of Mainstays Adhesive Bandages: the item was acceptable for the price.
+REV-0075 | SKU-10005 | Customer review of Mainstays Cheddar Cheese: the quality exceeded expectations.
+REV-0076 | SKU-10024 | Customer review of Sam's Choice Buttermilk Waffles: good value and easy to use.
+REV-0077 | SKU-10033 | Customer review of Marketside Bluetooth Speaker: delivery was quick and the product was fresh.
+REV-0078 | SKU-10003 | Customer review of Better Homes Salted Butter: the customer would not purchase it again. Call 555-6140.
+REV-0079 | SKU-10050 | Customer review of Onn Daily Multivitamins: the customer would not purchase it again.
+REV-0080 | SKU-10004 | Customer review of Better Homes Greek Yogurt: delivery was quick and the product was fresh.

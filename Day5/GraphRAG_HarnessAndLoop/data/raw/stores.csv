@@ -1,0 +1,11 @@
+id,name,city,region
+S-1001,Store 1001 Bentonville AR,Bentonville AR,East
+S-1002,Store 1002 Rogers AR,Rogers AR,West
+S-1003,Store 1003 Tulsa OK,Tulsa OK,East
+S-1004,Store 1004 Dallas TX,Dallas TX,West
+S-1005,Store 1005 Austin TX,Austin TX,Central
+S-1006,Store 1006 Houston TX,Houston TX,South
+S-1007,Store 1007 Memphis TN,Memphis TN,West
+S-1008,Store 1008 Nashville TN,Nashville TN,East
+S-1009,Store 1009 Atlanta GA,Atlanta GA,Central
+S-1010,Store 1010 Orlando FL,Orlando FL,West
